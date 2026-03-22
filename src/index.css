@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Logo-derived color scheme */
+    --logo-blue: 200 86% 38%;        /* #0d72b3 - from logo icon */
+    --logo-dark: 222 23% 15%;        /* #1c212e - from logo text */
+    
+    --background: 222 23% 12%;
+    --foreground: 0 0% 100%;
+    --card: 222 23% 12%;
+    --card-foreground: 0 0% 100%;
+    --popover: 222 23% 12%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 200 86% 38%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 222 30% 18%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 222 20% 25%;
+    --muted-foreground: 222 15% 70%;
+    --accent: 200 86% 38%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 222 20% 22%;
+    --input: 222 20% 22%;
+    --ring: 200 86% 38%;
+    --radius: 0.625rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+  @media (max-width: 768px) {
+    html {
+      font-size: 14px;
+    }
+  }
+  body {
+    @apply bg-[#161b26] text-white antialiased;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+}
+
+@layer utilities {
+  .font-mono {
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .glass-card {
+    background: rgba(22, 27, 38, 0.8);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    will-change: transform;
+  }
+  .logo-border-left {
+    border-left: 3px solid #0d72b3;
+  }
+  .logo-border-top {
+    border-top: 3px solid #0d72b3;
+  }
+  .gradient-text {
+    background: linear-gradient(135deg, #0d72b3 0%, #1c9bd1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .dot-grid {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .glow-blue {
+    box-shadow: 0 0 30px rgba(13, 114, 179, 0.2);
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .gpu-accelerated {
+    transform: translateZ(0);
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #161b26;
+}
+::-webkit-scrollbar-thumb {
+  background: #0d72b3;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1c9bd1;
+}
+
+/* Responsive typography */
+@media (max-width: 640px) {
+  h1 {
+    font-size: 2rem !important;
+    line-height: 1.1 !important;
+  }
+  h2 {
+    font-size: 1.75rem !important;
+    line-height: 1.15 !important;
+  }
+  h3 {
+    font-size: 1.25rem !important;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  h1 {
+    font-size: 2.75rem !important;
+  }
+  h2 {
+    font-size: 2rem !important;
+  }
+}
+
+/* Touch device optimizations */
+@media (pointer: coarse) {
+  .hover\:-translate-y-1:hover,
+  .hover\:-translate-y-0\.5:hover,
+  .hover\:-translate-y-2:hover {
+    transform: none !important;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
