@@ -52,7 +52,7 @@ export default function Footer() {
   return (
     <footer
       ref={sectionRef}
-      className="relative w-full py-12 lg:py-16 bg-navy overflow-hidden z-[90]"
+      className="relative w-full py-12 lg:py-16 bg-transparent overflow-hidden z-[90]"
     >
       {/* Dot grid background */}
       <div className="absolute inset-0 dot-grid opacity-20" />

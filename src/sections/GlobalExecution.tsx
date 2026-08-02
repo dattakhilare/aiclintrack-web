@@ -95,7 +95,7 @@ export default function GlobalExecution() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full py-16 lg:py-24 bg-navy overflow-hidden z-50"
+      className="relative w-full py-16 lg:py-24 bg-transparent overflow-hidden z-50"
     >
       {/* World map background - simplified */}
       <div className="absolute inset-0 opacity-15">

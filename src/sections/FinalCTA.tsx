@@ -40,42 +40,62 @@ export default function FinalCTA() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full py-16 lg:py-24 bg-offwhite overflow-hidden z-[80]"
+      className="relative w-full py-16 lg:py-28 bg-transparent overflow-hidden z-[80]"
     >
-      {/* Background image - subtle on all screens */}
-      <div className="absolute inset-0 z-0">
-        <img
-          src="/section8_cta.jpg"
-          alt="Team collaboration"
-          className="w-full h-full object-cover opacity-5 lg:opacity-10"
-          loading="lazy"
-        />
-      </div>
-
       {/* Content */}
       <div className="relative z-10 px-4 sm:px-6 lg:px-[7vw]">
-        <div ref={contentRef} className="max-w-3xl mx-auto text-center gpu-accelerated">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-navy mb-4 lg:mb-6">
-            Modernize Clinical Trial Operations
+        <div
+          ref={contentRef}
+          className="relative max-w-5xl mx-auto text-center gpu-accelerated overflow-hidden rounded-3xl gradient-border shimmer px-6 sm:px-10 py-14 lg:py-20"
+        >
+          {/* Glow wash inside the card */}
+          <div
+            className="absolute inset-0 -z-10 opacity-80"
+            style={{
+              background:
+                'radial-gradient(ellipse at 30% 20%, rgba(59,130,246,0.25), transparent 60%), radial-gradient(ellipse at 75% 90%, rgba(139,92,246,0.22), transparent 60%)',
+            }}
+            aria-hidden="true"
+          />
+
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 mb-6 backdrop-blur-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-aurora-cyan animate-pulse-glow" />
+            <span className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.14em] text-slate-text">
+              Get started
+            </span>
+          </span>
+
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-4 lg:mb-6">
+            Modernize <span className="gradient-text">Clinical Trial Operations</span>
           </h2>
-          <p className="text-sm sm:text-base lg:text-lg text-navy/70 mb-2 lg:mb-3">
+          <p className="text-sm sm:text-base lg:text-lg text-slate-text mb-2 lg:mb-3 max-w-2xl mx-auto">
             Built for sponsors, CROs and clinical operations teams evaluating clinical trial
             management software.
           </p>
-          <p className="text-xs lg:text-sm text-navy/50 font-mono mb-6 lg:mb-8">
+          <p className="text-xs lg:text-sm text-slate-text/70 font-mono mb-8">
             A confidential demo is available upon request.
           </p>
 
-          <Button
-            asChild
-            size="lg"
-            className="bg-logo-blue hover:bg-logo-light text-white font-semibold px-6 sm:px-8 py-3 lg:py-4 rounded-lg transition-all duration-300 hover:shadow-glow text-sm sm:text-base"
-          >
-            <Link to="/demo">
-              Request a demo
-              <ArrowRight className="ml-2 w-4 h-4" aria-hidden="true" />
-            </Link>
-          </Button>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <Button
+              asChild
+              size="lg"
+              className="bg-aurora-gradient bg-[length:200%_auto] hover:bg-[position:100%_50%] text-white font-semibold px-6 sm:px-8 py-3 lg:py-4 rounded-xl transition-all duration-500 shadow-glow hover:shadow-glow-lg text-sm sm:text-base"
+            >
+              <Link to="/demo">
+                Request a demo
+                <ArrowRight className="ml-2 w-4 h-4" aria-hidden="true" />
+              </Link>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="border-white/15 text-white bg-white/5 hover:bg-white/10 hover:text-white font-medium px-6 sm:px-8 py-3 lg:py-4 rounded-xl transition-all duration-300 text-sm sm:text-base"
+            >
+              <Link to="/contact">Contact our team</Link>
+            </Button>
+          </div>
         </div>
       </div>
     </section>

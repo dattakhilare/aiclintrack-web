@@ -75,7 +75,7 @@ export default function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full min-h-screen bg-navy overflow-hidden z-10 gpu-accelerated"
+      className="relative w-full min-h-screen bg-transparent overflow-hidden z-10 gpu-accelerated"
     >
       {/* Dot grid background */}
       <div className="absolute inset-0 dot-grid" />
@@ -84,7 +84,8 @@ export default function Hero() {
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          background: 'radial-gradient(ellipse at 30% 50%, rgba(13, 114, 179, 0.1) 0%, transparent 50%)',
+          background:
+            'radial-gradient(ellipse at 25% 40%, rgba(59, 130, 246, 0.18) 0%, transparent 55%), radial-gradient(ellipse at 80% 70%, rgba(139, 92, 246, 0.14) 0%, transparent 55%)',
         }}
       />
 
@@ -94,11 +95,15 @@ export default function Hero() {
         <div ref={contentRef} className="w-full lg:max-w-[50%] lg:pl-[7vw] text-center lg:text-left gpu-accelerated">
           {/* Label */}
           <div className="mb-4 lg:mb-6">
-            <span className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.08em] text-logo-blue mb-2 lg:mb-4 block">
-              AIClinTrack — Clinical Trial Platform
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 mb-4 lg:mb-5 backdrop-blur-sm">
+              <span className="h-1.5 w-1.5 rounded-full bg-aurora-cyan animate-pulse-glow" />
+              <span className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.14em] text-slate-text">
+                AIClinTrack — Clinical Trial Platform
+              </span>
             </span>
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-white leading-[1.05] tracking-tight text-balance">
-              Clinical Trial Management Software for Sponsors and CROs
+              Clinical Trial Management Software for{' '}
+              <span className="gradient-text">Sponsors and CROs</span>
             </h1>
           </div>
 
@@ -133,7 +138,7 @@ export default function Hero() {
             <Button
               asChild
               size="lg"
-              className="bg-logo-blue hover:bg-logo-light text-white font-semibold px-4 sm:px-6 py-2.5 lg:py-3 rounded-lg transition-all duration-300 hover:shadow-glow text-sm sm:text-base w-full sm:w-auto"
+              className="bg-aurora-gradient bg-[length:200%_auto] hover:bg-[position:100%_50%] text-white font-semibold px-5 sm:px-7 py-2.5 lg:py-3 rounded-xl transition-all duration-500 shadow-glow hover:shadow-glow-lg text-sm sm:text-base w-full sm:w-auto"
             >
               <Link to="/demo">
                 Request a demo
@@ -169,6 +174,15 @@ export default function Hero() {
           ref={cardsRef}
           className="relative lg:absolute lg:right-[4vw] xl:right-[6vw] lg:top-[18vh] w-full lg:w-[40vw] mt-10 lg:mt-0 h-auto lg:h-[64vh] flex flex-col lg:block items-center gap-4 lg:gap-0"
         >
+          {/* Ambient glow behind the card cluster */}
+          <div
+            className="hidden lg:block absolute -inset-10 -z-10 rounded-full blur-3xl opacity-60"
+            style={{
+              background:
+                'radial-gradient(circle at 60% 40%, rgba(34,211,238,0.25), transparent 60%), radial-gradient(circle at 30% 70%, rgba(139,92,246,0.22), transparent 60%)',
+            }}
+            aria-hidden="true"
+          />
           {/* Card 1 - Top */}
           <div className="ui-card w-[90%] sm:w-[80%] lg:w-[85%] lg:absolute lg:top-0 lg:right-0 glass-card rounded-xl lg:rounded-2xl overflow-hidden logo-border-left gpu-accelerated">
             <div className="bg-white/5 px-3 lg:px-4 py-1.5 lg:py-2 border-b border-white/10">

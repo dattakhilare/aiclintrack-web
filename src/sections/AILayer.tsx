@@ -99,7 +99,7 @@ export default function AILayer() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full py-16 lg:py-24 bg-navy overflow-hidden z-30"
+      className="relative w-full py-16 lg:py-24 bg-transparent overflow-hidden z-30"
     >
       {/* Subtle background pattern */}
       <div className="absolute inset-0 opacity-10">

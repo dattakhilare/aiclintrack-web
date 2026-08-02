@@ -69,7 +69,7 @@ export default function Compliance() {
     <section
       ref={sectionRef}
       id="compliance"
-      className="relative w-full py-16 lg:py-24 bg-navy overflow-hidden z-40"
+      className="relative w-full py-16 lg:py-24 bg-transparent overflow-hidden z-40"
     >
       {/* Left image panel - hidden on mobile */}
       <div className="hidden lg:block absolute left-0 top-0 w-[40vw] h-full opacity-60">

@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navigation from '@/components/Navigation';
 import Footer from '@/sections/Footer';
 import RouteHead from '@/components/RouteHead';
+import AuroraBackground from '@/components/AuroraBackground';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -53,6 +54,7 @@ export default function Layout() {
 
   return (
     <div className="relative bg-navy min-h-screen overflow-x-hidden">
+      <AuroraBackground />
       <RouteHead />
       <a
         href="#main-content"
