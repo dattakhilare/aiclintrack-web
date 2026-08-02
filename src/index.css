@@ -7,29 +7,29 @@
 @layer base {
   :root {
     /* Logo-derived color scheme */
-    --logo-blue: 200 86% 38%;        /* #0d72b3 - from logo icon */
-    --logo-dark: 222 23% 15%;        /* #1c212e - from logo text */
+    --logo-blue: 210 86% 55%;        /* #2b8ff0 - brightened brand blue */
+    --logo-dark: 222 40% 10%;        /* deep ink */
     
-    --background: 222 23% 12%;
+    --background: 222 44% 8%;
     --foreground: 0 0% 100%;
-    --card: 222 23% 12%;
+    --card: 222 40% 11%;
     --card-foreground: 0 0% 100%;
-    --popover: 222 23% 12%;
+    --popover: 222 40% 11%;
     --popover-foreground: 0 0% 100%;
-    --primary: 200 86% 38%;
+    --primary: 210 86% 55%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 222 30% 18%;
+    --secondary: 222 34% 16%;
     --secondary-foreground: 0 0% 100%;
-    --muted: 222 20% 25%;
+    --muted: 222 24% 22%;
     --muted-foreground: 222 15% 70%;
-    --accent: 200 86% 38%;
+    --accent: 199 89% 60%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 222 20% 22%;
-    --input: 222 20% 22%;
-    --ring: 200 86% 38%;
-    --radius: 0.625rem;
+    --border: 222 24% 20%;
+    --input: 222 24% 20%;
+    --ring: 210 86% 55%;
+    --radius: 0.75rem;
   }
 }
 
@@ -47,11 +47,12 @@
     }
   }
   body {
-    @apply bg-[#161b26] text-white antialiased;
+    @apply bg-navy text-white antialiased;
     font-family: 'Inter', sans-serif;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    background-color: #0a0f1e;
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Inter', sans-serif;
@@ -69,31 +70,87 @@
     text-wrap: balance;
   }
   .glass-card {
-    background: rgba(22, 27, 38, 0.8);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    position: relative;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 12px 40px rgba(3, 7, 18, 0.5);
     will-change: transform;
   }
+  /* Card with an animated aurora gradient hairline border */
+  .gradient-border {
+    position: relative;
+    background: rgba(15, 23, 41, 0.72);
+    border-radius: inherit;
+  }
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.7), rgba(34, 211, 238, 0.5), rgba(139, 92, 246, 0.7));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
   .logo-border-left {
-    border-left: 3px solid #0d72b3;
+    border-left: 2px solid transparent;
+    border-image: linear-gradient(180deg, #3b82f6, #22d3ee, #8b5cf6) 1;
   }
   .logo-border-top {
-    border-top: 3px solid #0d72b3;
+    border-top: 2px solid transparent;
+    border-image: linear-gradient(90deg, #3b82f6, #22d3ee, #8b5cf6) 1;
   }
   .gradient-text {
-    background: linear-gradient(135deg, #0d72b3 0%, #1c9bd1 100%);
+    background: linear-gradient(120deg, #5cc6ff 0%, #22d3ee 40%, #8b5cf6 80%);
+    background-size: 200% auto;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+    animation: gradient-pan 6s ease infinite;
   }
   .dot-grid {
-    background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-    background-size: 32px 32px;
+    background-image: radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    background-size: 34px 34px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 40%, transparent 100%);
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 40%, transparent 100%);
+  }
+  /* Full-bleed animated aurora field for page/section backgrounds */
+  .aurora-field {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .aurora-blob {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(80px);
+    opacity: 0.5;
+    will-change: transform;
+    animation: aurora-drift 18s ease-in-out infinite;
   }
   .glow-blue {
-    box-shadow: 0 0 30px rgba(13, 114, 179, 0.2);
+    box-shadow: 0 0 40px rgba(43, 143, 240, 0.28);
+  }
+  .glow-ring {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 20px 60px -20px rgba(59, 130, 246, 0.5);
+  }
+  /* Sheen sweep used on featured cards/badges */
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  .shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+    animation: shimmer 3.5s ease-in-out infinite;
   }
   .scrollbar-hide {
     -ms-overflow-style: none;
@@ -111,17 +168,22 @@
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #161b26;
+  background: #060a14;
 }
 ::-webkit-scrollbar-thumb {
-  background: #0d72b3;
-  border-radius: 3px;
+  background: linear-gradient(180deg, #3b82f6, #8b5cf6);
+  border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #1c9bd1;
+  background: linear-gradient(180deg, #5cc6ff, #a78bfa);
+}
+
+::selection {
+  background: rgba(59, 130, 246, 0.3);
+  color: #fff;
 }
 
 /* Responsive typography */

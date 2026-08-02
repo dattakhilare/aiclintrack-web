@@ -86,27 +86,29 @@ export default function Infrastructure() {
     <section
       ref={sectionRef}
       id="security"
-      className="relative w-full py-16 lg:py-24 bg-navy overflow-hidden z-[60]"
+      className="relative w-full py-16 lg:py-24 bg-transparent overflow-hidden z-[60]"
     >
-      {/* Left image panel - hidden on mobile */}
-      <div className="hidden lg:block absolute left-0 top-0 w-[40vw] h-full opacity-60">
+      {/* Left visual panel - hidden on mobile */}
+      <div className="hidden lg:block absolute left-0 top-0 w-[40vw] h-full">
         <img
-          src="/section6_security.jpg"
-          alt="Secure server room"
+          src="/photos/security.jpg"
+          alt="Secure data center server"
           className="w-full h-full object-cover"
           loading="lazy"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent to-navy" />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy/40 to-navy" />
       </div>
 
-      {/* Mobile image */}
+      {/* Mobile visual */}
       <div className="lg:hidden w-full h-48 sm:h-56 mb-8 px-4 sm:px-6">
-        <img
-          src="/section6_security.jpg"
-          alt="Secure server room"
-          className="w-full h-full object-cover rounded-xl"
-          loading="lazy"
-        />
+        <div className="relative h-full w-full rounded-xl overflow-hidden gradient-border">
+          <img
+            src="/photos/security.jpg"
+            alt="Secure data center server"
+            className="w-full h-full object-cover"
+            loading="lazy"
+          />
+        </div>
       </div>
 
       {/* Right content area */}

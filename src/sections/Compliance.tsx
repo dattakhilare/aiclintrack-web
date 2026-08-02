@@ -7,9 +7,9 @@ gsap.registerPlugin(ScrollTrigger);
 
 const complianceItems = [
   { icon: Shield, title: 'ICH-GCP aligned workflows' },
-  { icon: Lock, title: '21 CFR Part 11 ready design' },
-  { icon: FileCheck, title: 'ALCOA+ data integrity' },
-  { icon: History, title: 'Immutable audit trail' },
+  { icon: Lock, title: '21 CFR Part 11 readiness-aligned' },
+  { icon: FileCheck, title: 'ALCOA+ data integrity principles' },
+  { icon: History, title: 'Audit-ready activity history' },
   { icon: Users, title: 'Role-based governance' },
   { icon: FileSignature, title: 'Document versioning' },
 ];
@@ -69,27 +69,29 @@ export default function Compliance() {
     <section
       ref={sectionRef}
       id="compliance"
-      className="relative w-full py-16 lg:py-24 bg-navy overflow-hidden z-40"
+      className="relative w-full py-16 lg:py-24 bg-transparent overflow-hidden z-40"
     >
-      {/* Left image panel - hidden on mobile */}
-      <div className="hidden lg:block absolute left-0 top-0 w-[40vw] h-full opacity-60">
+      {/* Left visual panel - hidden on mobile */}
+      <div className="hidden lg:block absolute left-0 top-0 w-[40vw] h-full">
         <img
-          src="/section4_compliance.jpg"
-          alt="Compliance workspace"
+          src="/photos/compliance.jpg"
+          alt="Signing compliance documentation"
           className="w-full h-full object-cover"
           loading="lazy"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent to-navy" />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy/40 to-navy" />
       </div>
 
-      {/* Mobile image */}
+      {/* Mobile visual */}
       <div className="lg:hidden w-full h-48 sm:h-56 mb-8 px-4 sm:px-6">
-        <img
-          src="/section4_compliance.jpg"
-          alt="Compliance workspace"
-          className="w-full h-full object-cover rounded-xl"
-          loading="lazy"
-        />
+        <div className="relative h-full w-full rounded-xl overflow-hidden gradient-border">
+          <img
+            src="/photos/compliance.jpg"
+            alt="Signing compliance documentation"
+            className="w-full h-full object-cover"
+            loading="lazy"
+          />
+        </div>
       </div>
 
       {/* Right content area */}
@@ -97,7 +99,7 @@ export default function Compliance() {
         {/* Headline */}
         <div ref={headlineRef} className="mb-8 lg:mb-10 text-center lg:text-left gpu-accelerated">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white">
-            Inspection-Ready Architecture
+            Compliance-Ready Architecture
           </h2>
         </div>
 

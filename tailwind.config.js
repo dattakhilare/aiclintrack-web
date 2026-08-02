@@ -40,17 +40,26 @@ module.exports = {
         },
         // Logo-derived colors
         navy: {
-          DEFAULT: '#161b26',
-          light: '#1e2533',
-          dark: '#0f131a',
+          DEFAULT: '#0a0f1e',
+          light: '#111a30',
+          dark: '#060a14',
+          panel: '#0f1729',
+          elevated: '#16223d',
         },
         logo: {
-          blue: '#0d72b3',
-          light: '#1c9bd1',
-          dark: '#0a5a8f',
+          blue: '#2b8ff0',
+          light: '#5cc6ff',
+          dark: '#1f6fd0',
+        },
+        aurora: {
+          blue: '#3b82f6',
+          cyan: '#22d3ee',
+          violet: '#8b5cf6',
+          indigo: '#6366f1',
+          pink: '#ec4899',
         },
         slate: {
-          text: '#9ba3b0',
+          text: '#9aa6bd',
         },
         offwhite: {
           DEFAULT: '#f5f6f8',
@@ -68,7 +77,14 @@ module.exports = {
       boxShadow: {
         xs: "0 1px 2px 0 rgb(0 0 0 / 0.05)",
         card: "0 8px 32px rgba(0, 0, 0, 0.2)",
-        glow: "0 0 30px rgba(13, 114, 179, 0.2)",
+        glow: "0 0 40px rgba(43, 143, 240, 0.35)",
+        'glow-lg': "0 0 80px -10px rgba(59, 130, 246, 0.45)",
+        'glow-violet': "0 0 60px -10px rgba(139, 92, 246, 0.45)",
+        'glow-cyan': "0 0 60px -10px rgba(34, 211, 238, 0.4)",
+      },
+      backgroundImage: {
+        'aurora-gradient': 'linear-gradient(135deg, #3b82f6 0%, #22d3ee 50%, #8b5cf6 100%)',
+        'aurora-soft': 'linear-gradient(135deg, rgba(59,130,246,0.15) 0%, rgba(34,211,238,0.12) 50%, rgba(139,92,246,0.15) 100%)',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
@@ -87,11 +103,35 @@ module.exports = {
           "0%,70%,100%": { opacity: "1" },
           "20%,50%": { opacity: "0" },
         },
+        "aurora-drift": {
+          "0%, 100%": { transform: "translate3d(0,0,0) scale(1)" },
+          "33%": { transform: "translate3d(4%, -3%, 0) scale(1.08)" },
+          "66%": { transform: "translate3d(-3%, 4%, 0) scale(0.96)" },
+        },
+        "gradient-pan": {
+          "0%, 100%": { "background-position": "0% 50%" },
+          "50%": { "background-position": "100% 50%" },
+        },
+        float: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-10px)" },
+        },
+        shimmer: {
+          "100%": { transform: "translateX(100%)" },
+        },
+        "pulse-glow": {
+          "0%, 100%": { opacity: "0.5" },
+          "50%": { opacity: "1" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         "caret-blink": "caret-blink 1.25s ease-out infinite",
+        "aurora-drift": "aurora-drift 18s ease-in-out infinite",
+        "gradient-pan": "gradient-pan 6s ease infinite",
+        float: "float 6s ease-in-out infinite",
+        "pulse-glow": "pulse-glow 4s ease-in-out infinite",
       },
     },
   },

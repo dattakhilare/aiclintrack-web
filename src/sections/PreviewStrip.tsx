@@ -4,13 +4,13 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const previewCards = [
-  { title: 'CTMS Site Activation', image: '/preview_ctms.jpg' },
-  { title: 'Regulatory Dashboard', image: '/preview_regulatory.jpg' },
-  { title: 'Audit Trail', image: '/preview_audit.jpg' },
-  { title: 'eTMF Viewer', image: '/preview_etmf.jpg' },
-  { title: 'EDC Entry Screen', image: '/preview_edc.jpg' },
-  { title: 'IWRS Randomization', image: '/preview_iwrs.jpg' },
+const previewCards: { title: string; image: string; alt: string }[] = [
+  { title: 'CTMS Site Activation', image: '/photos/preview-ctms.jpg', alt: 'CTMS site activation' },
+  { title: 'Regulatory Dashboard', image: '/photos/preview-regulatory.jpg', alt: 'Regulatory dashboard' },
+  { title: 'Audit Trail', image: '/photos/preview-audit.jpg', alt: 'Audit trail records' },
+  { title: 'eTMF Viewer', image: '/photos/preview-etmf.jpg', alt: 'eTMF document viewer' },
+  { title: 'EDC Entry Screen', image: '/photos/preview-edc.jpg', alt: 'EDC data entry screen' },
+  { title: 'IWRS Randomization', image: '/photos/preview-iwrs.jpg', alt: 'IWRS randomization samples' },
 ];
 
 export default function PreviewStrip() {
@@ -67,7 +67,7 @@ export default function PreviewStrip() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full py-16 lg:py-24 bg-navy overflow-hidden z-[70]"
+      className="relative w-full py-16 lg:py-24 bg-transparent overflow-hidden z-[70]"
     >
       {/* Radial gradient background */}
       <div
@@ -99,14 +99,14 @@ export default function PreviewStrip() {
               {/* Logo blue accent line */}
               <div className="absolute top-0 left-0 w-full h-[3px] bg-logo-blue" />
 
-              <div className="relative overflow-hidden">
+              <div className="relative overflow-hidden h-36 sm:h-40 lg:h-44">
                 <img
                   src={card.image}
-                  alt={card.title}
-                  className="w-full h-36 sm:h-40 lg:h-44 object-cover"
+                  alt={card.alt}
+                  className="w-full h-full object-cover"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy/80 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-navy/60 via-transparent to-transparent pointer-events-none" />
               </div>
 
               <div className="p-3 lg:p-4">

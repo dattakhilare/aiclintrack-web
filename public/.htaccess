@@ -84,7 +84,9 @@ RewriteEngine On
 </IfModule>
 
 # SPA fallback – send all non-file, non-directory requests to index.html
-# (needed if routes are ever added in the future)
+# Prerendered routes live in their own directories (e.g. /ctms/index.html),
+# so Apache's DirectoryIndex serves the correct static HTML on hard refresh.
+# This fallback only catches genuinely unknown paths (→ SPA 404 route).
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteBase /
@@ -105,3 +107,13 @@ Options -Indexes
     Order allow,deny
     Deny from all
 </FilesMatch>
+
+# -------------------------------------------------------
+# STAGING ONLY – block indexing of non-production deploys.
+# Uncomment the block below on staging/preview hosts ONLY.
+# It MUST remain commented out in production so the live site
+# stays indexable. Never ship this enabled to aiclintrack.com.
+# -------------------------------------------------------
+# <IfModule mod_headers.c>
+#     Header always set X-Robots-Tag "noindex, nofollow"
+# </IfModule>

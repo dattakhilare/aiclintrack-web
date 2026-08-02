@@ -1,60 +1,32 @@
-import { useEffect } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Navigation from '@/components/Navigation';
-import Hero from '@/sections/Hero';
-import Modules from '@/sections/Modules';
-import AILayer from '@/sections/AILayer';
-import Compliance from '@/sections/Compliance';
-import GlobalExecution from '@/sections/GlobalExecution';
-import Infrastructure from '@/sections/Infrastructure';
-import PreviewStrip from '@/sections/PreviewStrip';
-import FinalCTA from '@/sections/FinalCTA';
-import Footer from '@/sections/Footer';
+import { Routes, Route } from 'react-router-dom';
+import Layout from '@/components/Layout';
+import Home from '@/pages/Home';
+import Ctms from '@/pages/Ctms';
+import Etmf from '@/pages/Etmf';
+import Edc from '@/pages/Edc';
+import Iwrs from '@/pages/Iwrs';
+import Demo from '@/pages/Demo';
+import Contact from '@/pages/Contact';
+import NotFound from '@/pages/NotFound';
 
-gsap.registerPlugin(ScrollTrigger);
-
+/**
+ * Route tree shared by the client (BrowserRouter) and the prerenderer
+ * (StaticRouter). Keep this router-agnostic so both entry points can wrap it.
+ */
 function App() {
-  useEffect(() => {
-    // Configure GSAP defaults for better performance
-    gsap.defaults({
-      ease: 'power2.out',
-      duration: 0.5,
-    });
-
-    // Configure ScrollTrigger defaults
-    ScrollTrigger.defaults({
-      toggleActions: 'play none none reverse',
-    });
-
-    // Refresh ScrollTrigger after all components mount
-    const timer = setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 100);
-
-    return () => {
-      clearTimeout(timer);
-      // Only kill ScrollTriggers on unmount
-      ScrollTrigger.getAll().forEach((st) => st.kill());
-    };
-  }, []);
-
   return (
-    <div className="relative bg-navy min-h-screen overflow-x-hidden">
-      <Navigation />
-
-      <main className="relative">
-        <Hero />
-        <Modules />
-        <AILayer />
-        <Compliance />
-        <GlobalExecution />
-        <Infrastructure />
-        <PreviewStrip />
-        <FinalCTA />
-        <Footer />
-      </main>
-    </div>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<Home />} />
+        <Route path="/ctms" element={<Ctms />} />
+        <Route path="/etmf" element={<Etmf />} />
+        <Route path="/edc" element={<Edc />} />
+        <Route path="/iwrs" element={<Iwrs />} />
+        <Route path="/demo" element={<Demo />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
   );
 }
 

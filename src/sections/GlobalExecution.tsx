@@ -28,7 +28,6 @@ export default function GlobalExecution() {
   const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
-  const uiCardRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
@@ -71,22 +70,6 @@ export default function GlobalExecution() {
           }
         );
       }
-
-      gsap.fromTo(
-        uiCardRef.current,
-        { y: 50, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.6,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: uiCardRef.current,
-            start: 'top 85%',
-            toggleActions: 'play none none reverse',
-          },
-        }
-      );
     }, section);
 
     return () => ctx.revert();
@@ -95,7 +78,7 @@ export default function GlobalExecution() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full py-16 lg:py-24 bg-navy overflow-hidden z-50"
+      className="relative w-full py-16 lg:py-24 bg-transparent overflow-hidden z-50"
     >
       {/* World map background - simplified */}
       <div className="absolute inset-0 opacity-15">
@@ -119,63 +102,51 @@ export default function GlobalExecution() {
         </svg>
       </div>
 
-      <div className="relative z-10 px-4 sm:px-6 lg:px-[7vw]">
-        <div className="flex flex-col lg:flex-row lg:items-center lg:gap-12">
-          {/* Left content */}
-          <div className="flex-1">
-            {/* Headline */}
-            <div ref={contentRef} className="text-center lg:text-left mb-8 gpu-accelerated">
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white">
-                Built for Multi-Country Studies
-              </h2>
-            </div>
+      {/* Right visual panel - hidden on mobile */}
+      <div className="hidden lg:block absolute right-0 top-0 w-[40vw] h-full">
+        <img
+          src="/photos/global.jpg"
+          alt="Global clinical operations monitored across regions"
+          className="w-full h-full object-cover"
+          loading="lazy"
+        />
+        <div className="absolute inset-0 bg-gradient-to-l from-navy/40 to-navy" />
+      </div>
 
-            {/* Global features list */}
-            <div ref={listRef} className="space-y-3 lg:space-y-4 max-w-full lg:max-w-[36vw]">
-              {globalFeatures.map((feature, index) => (
-                <div
-                  key={index}
-                  className="global-feature flex items-center gap-3 lg:gap-4 p-3 lg:p-4 glass-card rounded-xl gpu-accelerated"
-                >
-                  <div className="w-9 h-9 lg:w-10 lg:h-10 rounded-lg bg-logo-blue/10 flex items-center justify-center flex-shrink-0">
-                    <feature.icon className="w-4 h-4 lg:w-5 lg:h-5 text-logo-blue" />
-                  </div>
-                  <span className="text-white font-medium text-sm lg:text-base text-left">{feature.title}</span>
-                </div>
-              ))}
-            </div>
-          </div>
+      {/* Mobile visual */}
+      <div className="lg:hidden w-full h-48 sm:h-56 mb-8 px-4 sm:px-6">
+        <div className="relative h-full w-full rounded-xl overflow-hidden gradient-border">
+          <img
+            src="/photos/global.jpg"
+            alt="Global clinical operations monitored across regions"
+            className="w-full h-full object-cover"
+            loading="lazy"
+          />
+        </div>
+      </div>
 
-          {/* Right content - Image and UI Card */}
-          <div className="flex-1 mt-10 lg:mt-0">
-            {/* Image */}
-            <div className="mb-6">
-              <img
-                src="/section5_global.jpg"
-                alt="Global team collaboration"
-                className="w-full h-48 lg:h-64 object-cover rounded-xl"
-                loading="lazy"
-              />
-            </div>
+      {/* Left content area */}
+      <div className="relative z-10 lg:mr-[42vw] px-4 sm:px-6 lg:pl-[7vw] lg:pr-[3vw]">
+        {/* Headline */}
+        <div ref={contentRef} className="text-center lg:text-left mb-8 gpu-accelerated">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white">
+            Built for Multi-Country Studies
+          </h2>
+        </div>
 
-            {/* UI Card */}
+        {/* Global features list */}
+        <div ref={listRef} className="space-y-3 lg:space-y-4 max-w-full lg:max-w-[44vw]">
+          {globalFeatures.map((feature, index) => (
             <div
-              ref={uiCardRef}
-              className="glass-card rounded-xl lg:rounded-2xl overflow-hidden logo-border-left gpu-accelerated"
+              key={index}
+              className="global-feature flex items-center gap-3 lg:gap-4 p-3 lg:p-4 glass-card rounded-xl gpu-accelerated"
             >
-              <div className="bg-white/5 px-3 lg:px-4 py-2 border-b border-white/10">
-                <span className="text-[10px] lg:text-xs font-mono uppercase tracking-wider text-slate-text">
-                  Regulatory Dashboard
-                </span>
+              <div className="w-9 h-9 lg:w-10 lg:h-10 rounded-lg bg-logo-blue/10 flex items-center justify-center flex-shrink-0">
+                <feature.icon className="w-4 h-4 lg:w-5 lg:h-5 text-logo-blue" />
               </div>
-              <img
-                src="/preview_regulatory.jpg"
-                alt="Regulatory Dashboard"
-                className="w-full h-auto object-cover"
-                loading="lazy"
-              />
+              <span className="text-white font-medium text-sm lg:text-base text-left">{feature.title}</span>
             </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>
