@@ -53,20 +53,6 @@ export default function Hero() {
           scrub: 1,
         },
       });
-
-      if (cards) {
-        gsap.to(cards, {
-          y: -80,
-          ease: 'none',
-          immediateRender: false,
-          scrollTrigger: {
-            trigger: section,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 1,
-          },
-        });
-      }
     }, section);
 
     return () => ctx.revert();
@@ -89,10 +75,32 @@ export default function Hero() {
         }}
       />
 
+      {/* Right visual panel - bleeds to the edge, fades into the dark background */}
+      <div ref={cardsRef} className="hidden lg:block absolute right-0 top-0 w-[45vw] h-full">
+        <img
+          src="/photos/hero-clinic.jpg"
+          alt="Clinical research team reviewing study data on the AIClinTrack platform"
+          className="ui-card w-full h-full object-cover"
+          loading="eager"
+        />
+        <div className="absolute inset-0 bg-gradient-to-l from-navy/40 to-navy" />
+      </div>
+
       {/* Content container */}
-      <div className="relative z-10 w-full min-h-screen flex flex-col lg:flex-row items-center px-4 sm:px-6 lg:px-0 pt-28 pb-16 lg:py-28">
+      <div className="relative z-10 w-full min-h-screen flex flex-col items-stretch px-4 sm:px-6 lg:px-0 pt-28 pb-16 lg:py-28">
+        {/* Mobile visual */}
+        <div className="lg:hidden w-full h-48 sm:h-56 mb-8">
+          <div className="relative h-full w-full rounded-xl overflow-hidden gradient-border">
+            <img
+              src="/photos/hero-clinic.jpg"
+              alt="Clinical research team reviewing study data on the AIClinTrack platform"
+              className="w-full h-full object-cover"
+              loading="eager"
+            />
+          </div>
+        </div>
         {/* Left content */}
-        <div ref={contentRef} className="w-full lg:max-w-[50%] lg:pl-[7vw] text-center lg:text-left gpu-accelerated">
+        <div ref={contentRef} className="w-full lg:max-w-[52%] lg:pl-[7vw] flex-1 flex flex-col justify-center text-center lg:text-left gpu-accelerated">
           {/* Label */}
           <div className="mb-4 lg:mb-6">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 mb-4 lg:mb-5 backdrop-blur-sm">
@@ -167,31 +175,6 @@ export default function Hero() {
             </Link>
             .
           </p>
-        </div>
-
-        {/* Right UI cards cluster */}
-        <div
-          ref={cardsRef}
-          className="relative lg:absolute lg:right-[4vw] xl:right-[6vw] lg:top-[18vh] w-full lg:w-[40vw] mt-10 lg:mt-0 h-auto lg:h-[64vh] flex flex-col lg:block items-center gap-4 lg:gap-0"
-        >
-          {/* Ambient glow behind the card cluster */}
-          <div
-            className="hidden lg:block absolute -inset-10 -z-10 rounded-full blur-3xl opacity-60"
-            style={{
-              background:
-                'radial-gradient(circle at 60% 40%, rgba(34,211,238,0.25), transparent 60%), radial-gradient(circle at 30% 70%, rgba(139,92,246,0.22), transparent 60%)',
-            }}
-            aria-hidden="true"
-          />
-          {/* Product image */}
-          <div className="ui-card w-[92%] sm:w-[85%] lg:w-full lg:absolute lg:inset-0 glass-card rounded-2xl overflow-hidden gradient-border gpu-accelerated">
-            <img
-              src="/photos/hero-clinic.jpg"
-              alt="Clinical research team reviewing study data on the AIClinTrack platform"
-              className="w-full h-56 sm:h-72 lg:h-full object-cover"
-              loading="eager"
-            />
-          </div>
         </div>
       </div>
     </section>
