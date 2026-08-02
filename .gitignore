@@ -6,6 +6,13 @@
 # Node artifact files
 node_modules/
 dist/
+dist-ssr/
+.npm-cache/
+
+# Local env files
+.env
+.env.local
+.env.*.local
 
 # Compiled Java class files
 *.class

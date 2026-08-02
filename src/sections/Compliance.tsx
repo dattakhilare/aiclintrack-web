@@ -7,9 +7,9 @@ gsap.registerPlugin(ScrollTrigger);
 
 const complianceItems = [
   { icon: Shield, title: 'ICH-GCP aligned workflows' },
-  { icon: Lock, title: '21 CFR Part 11 ready design' },
-  { icon: FileCheck, title: 'ALCOA+ data integrity' },
-  { icon: History, title: 'Immutable audit trail' },
+  { icon: Lock, title: '21 CFR Part 11 readiness-aligned' },
+  { icon: FileCheck, title: 'ALCOA+ data integrity principles' },
+  { icon: History, title: 'Audit-ready activity history' },
   { icon: Users, title: 'Role-based governance' },
   { icon: FileSignature, title: 'Document versioning' },
 ];
@@ -97,7 +97,7 @@ export default function Compliance() {
         {/* Headline */}
         <div ref={headlineRef} className="mb-8 lg:mb-10 text-center lg:text-left gpu-accelerated">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white">
-            Inspection-Ready Architecture
+            Compliance-Ready Architecture
           </h2>
         </div>
 

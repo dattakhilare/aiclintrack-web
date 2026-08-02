@@ -1,15 +1,22 @@
 import { useRef, useLayoutEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Mail } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const footerLinks = [
-  'Security',
-  'Compliance',
-  'Platform Overview',
-  'Request Demo',
+const platformLinks = [
+  { label: 'CTMS', to: '/ctms' },
+  { label: 'eTMF foundation', to: '/etmf' },
+  { label: 'EDC (evolving)', to: '/edc' },
+  { label: 'IWRS (evolving)', to: '/iwrs' },
+];
+
+const companyLinks = [
+  { label: 'Request a demo', to: '/demo' },
+  { label: 'Contact', to: '/contact' },
+  { label: 'Home', to: '/' },
 ];
 
 export default function Footer() {
@@ -45,7 +52,6 @@ export default function Footer() {
   return (
     <footer
       ref={sectionRef}
-      id="contact"
       className="relative w-full py-12 lg:py-16 bg-navy overflow-hidden z-[90]"
     >
       {/* Dot grid background */}
@@ -53,56 +59,66 @@ export default function Footer() {
 
       {/* Content */}
       <div ref={contentRef} className="relative z-10 px-4 sm:px-6 lg:px-[7vw] gpu-accelerated">
-        {/* Contact block */}
-        <div className="mb-6 lg:mb-8 text-center lg:text-left">
-          <h3 className="text-xl lg:text-2xl font-bold text-white mb-3 lg:mb-4">Contact</h3>
-          <a
-            href="mailto:info@aiclintrack.com"
-            className="inline-flex items-center gap-2 text-logo-blue hover:text-logo-light transition-colors justify-center lg:justify-start"
-          >
-            <Mail className="w-4 h-4" />
-            <span className="font-mono text-xs lg:text-sm">info@aiclintrack.com</span>
-          </a>
+        {/* Top: brand + link columns */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10 mb-8 lg:mb-10">
+          {/* Brand + contact */}
+          <div className="text-center md:text-left">
+            <div className="flex items-center gap-2 mb-3 justify-center md:justify-start">
+              <img src="/logo-icon-hd.png" alt="" className="h-7 w-7" width={28} height={28} />
+              <span className="text-lg font-bold text-white tracking-tight">AIClinTrack</span>
+            </div>
+            <p className="text-xs lg:text-sm text-slate-text mb-4 max-w-xs mx-auto md:mx-0">
+              Clinical trial management software for sponsors and CROs.
+            </p>
+            <a
+              href="mailto:info@aiclintrack.com"
+              className="inline-flex items-center gap-2 text-logo-blue hover:text-logo-light transition-colors"
+            >
+              <Mail className="w-4 h-4" aria-hidden="true" />
+              <span className="font-mono text-xs lg:text-sm">info@aiclintrack.com</span>
+            </a>
+          </div>
+
+          {/* Platform */}
+          <nav aria-label="Platform" className="text-center md:text-left">
+            <h3 className="text-sm font-semibold text-white mb-3">Platform</h3>
+            <ul className="space-y-2">
+              {platformLinks.map((link) => (
+                <li key={link.to}>
+                  <Link
+                    to={link.to}
+                    className="text-xs lg:text-sm text-slate-text hover:text-logo-blue transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Company */}
+          <nav aria-label="Company" className="text-center md:text-left">
+            <h3 className="text-sm font-semibold text-white mb-3">Company</h3>
+            <ul className="space-y-2">
+              {companyLinks.map((link) => (
+                <li key={link.to}>
+                  <Link
+                    to={link.to}
+                    className="text-xs lg:text-sm text-slate-text hover:text-logo-blue transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
 
         {/* Divider line */}
-        <div className="w-full h-px bg-white/10 mb-6 lg:mb-8" />
-
-        {/* Footer bottom */}
-        <div className="flex flex-col lg:flex-row justify-between items-center gap-4 lg:gap-6">
-          {/* Logo and tagline - Icon + Text */}
-          <div className="text-center lg:text-left">
-            <div className="flex items-center gap-2 mb-2">
-              <img 
-                src="/logo-icon-hd.png" 
-                alt="" 
-                className="h-6 w-6 lg:h-7 lg:w-7"
-              />
-              <span className="text-base lg:text-lg font-bold text-white tracking-tight">
-                AIClinTrack
-              </span>
-            </div>
-            <p className="text-xs lg:text-sm text-slate-text">
-              Unified Clinical Trial Intelligence
-            </p>
-          </div>
-
-          {/* Links */}
-          <div className="flex flex-wrap justify-center gap-4 lg:gap-6">
-            {footerLinks.map((link, index) => (
-              <a
-                key={index}
-                href="#"
-                className="text-xs lg:text-sm text-slate-text hover:text-logo-blue transition-colors"
-              >
-                {link}
-              </a>
-            ))}
-          </div>
-        </div>
+        <div className="w-full h-px bg-white/10 mb-6" />
 
         {/* Copyright */}
-        <div className="mt-8 lg:mt-12 pt-4 lg:pt-6 border-t border-white/5 text-center lg:text-left">
+        <div className="text-center md:text-left">
           <p className="text-[10px] lg:text-xs text-slate-text/50">
             © {new Date().getFullYear()} AIClinTrack. All rights reserved.
           </p>

@@ -1,4 +1,5 @@
 import { useRef, useLayoutEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Button } from '@/components/ui/button';
@@ -58,18 +59,22 @@ export default function FinalCTA() {
             Modernize Clinical Trial Operations
           </h2>
           <p className="text-sm sm:text-base lg:text-lg text-navy/70 mb-2 lg:mb-3">
-            Join sponsors and CROs running cleaner, faster, more compliant trials.
+            Built for sponsors, CROs and clinical operations teams evaluating clinical trial
+            management software.
           </p>
           <p className="text-xs lg:text-sm text-navy/50 font-mono mb-6 lg:mb-8">
-            Confidential enterprise demo available upon request.
+            A confidential demo is available upon request.
           </p>
 
           <Button
+            asChild
             size="lg"
             className="bg-logo-blue hover:bg-logo-light text-white font-semibold px-6 sm:px-8 py-3 lg:py-4 rounded-lg transition-all duration-300 hover:shadow-glow text-sm sm:text-base"
           >
-            Schedule Private Demonstration
-            <ArrowRight className="ml-2 w-4 h-4" />
+            <Link to="/demo">
+              Request a demo
+              <ArrowRight className="ml-2 w-4 h-4" aria-hidden="true" />
+            </Link>
           </Button>
         </div>
       </div>

@@ -8,23 +8,23 @@ gsap.registerPlugin(ScrollTrigger);
 const aiFeatures = [
   {
     icon: AlertTriangle,
-    title: 'Site risk prediction',
-    description: 'before issues escalate',
+    title: 'Site risk signals',
+    description: 'to support monitoring oversight (on our roadmap)',
   },
   {
     icon: Clock,
-    title: 'Approval expiry alerts',
-    description: 'with next-best actions',
+    title: 'Approval expiry reminders',
+    description: 'to support timely follow-up (on our roadmap)',
   },
   {
     icon: TrendingDown,
-    title: 'Monitoring optimization',
-    description: 'recommendations',
+    title: 'Monitoring prioritization',
+    description: 'to support risk-based oversight (planned)',
   },
   {
     icon: Activity,
-    title: 'Operational anomaly',
-    description: 'detection',
+    title: 'Operational trend views',
+    description: 'to support human review (planned)',
   },
 ];
 
@@ -126,7 +126,7 @@ export default function AILayer() {
             {/* Headline */}
             <div ref={contentRef} className="text-center lg:text-left mb-8 gpu-accelerated">
               <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white">
-                Embedded Intelligence Layer
+                Operational Intelligence on Our Roadmap
               </h2>
             </div>
 
@@ -152,7 +152,7 @@ export default function AILayer() {
             <div className="mt-6 lg:mt-8 inline-flex items-center gap-2 px-3 lg:px-4 py-2 lg:py-3 glass-card rounded-lg max-w-fit mx-auto lg:mx-0 gpu-accelerated">
               <div className="w-2 h-2 rounded-full bg-logo-blue animate-pulse" />
               <span className="text-[10px] lg:text-xs text-slate-text font-mono">
-                AI outputs remain human-reviewed and fully audit logged.
+                Roadmap intelligence is designed to stay human-reviewed and audit logged.
               </span>
             </div>
           </div>
@@ -186,12 +186,12 @@ export default function AILayer() {
             >
               <div className="bg-white/5 px-3 lg:px-4 py-2 border-b border-white/10">
                 <span className="text-[10px] lg:text-xs font-mono uppercase tracking-wider text-slate-text">
-                  AI Risk Overview
+                  Operational Overview (Roadmap)
                 </span>
               </div>
               <img
                 src="/ai_dashboard.jpg"
-                alt="AI Dashboard"
+                alt="AIClinTrack operational overview dashboard"
                 className="w-full h-auto object-cover"
                 loading="lazy"
               />
