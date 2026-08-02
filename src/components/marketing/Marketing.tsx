@@ -78,7 +78,7 @@ export function MarketingHero({
             'radial-gradient(ellipse at 25% 40%, rgba(59, 130, 246, 0.16) 0%, transparent 55%), radial-gradient(ellipse at 85% 30%, rgba(139, 92, 246, 0.12) 0%, transparent 55%)',
         }}
       />
-      <div className="relative z-10 px-4 sm:px-6 lg:px-[7vw] max-w-4xl">
+      <div className={`relative z-10 px-4 sm:px-6 lg:px-[7vw] max-w-4xl${image ? ' lg:max-w-[56%]' : ''}`}>
         <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 mb-4 backdrop-blur-sm">
           <span className="h-1.5 w-1.5 rounded-full bg-aurora-cyan animate-pulse-glow" />
           <span className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.14em] text-slate-text">
@@ -119,16 +119,29 @@ export function MarketingHero({
         {children}
       </div>
       {image && (
-        <div className="relative z-10 mt-10 px-4 sm:px-6 lg:px-[7vw]">
-          <div className="max-w-5xl rounded-2xl overflow-hidden gradient-border">
+        <>
+          {/* Desktop bleed image - fades into the dark background */}
+          <div className="hidden lg:block absolute right-0 top-0 w-[42vw] h-full">
             <img
               src={image.src}
               alt={image.alt}
-              className="w-full h-48 sm:h-64 lg:h-80 object-cover"
+              className="w-full h-full object-cover"
               loading="lazy"
             />
+            <div className="absolute inset-0 bg-gradient-to-l from-navy/40 to-navy" />
           </div>
-        </div>
+          {/* Mobile image */}
+          <div className="lg:hidden relative z-10 mt-10 px-4 sm:px-6">
+            <div className="rounded-xl overflow-hidden gradient-border">
+              <img
+                src={image.src}
+                alt={image.alt}
+                className="w-full h-48 sm:h-56 object-cover"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </>
       )}
     </section>
   );
