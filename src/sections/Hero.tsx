@@ -183,48 +183,13 @@ export default function Hero() {
             }}
             aria-hidden="true"
           />
-          {/* Card 1 - Top */}
-          <div className="ui-card w-[90%] sm:w-[80%] lg:w-[85%] lg:absolute lg:top-0 lg:right-0 glass-card rounded-xl lg:rounded-2xl overflow-hidden logo-border-left gpu-accelerated">
-            <div className="bg-white/5 px-3 lg:px-4 py-1.5 lg:py-2 border-b border-white/10">
-              <span className="text-[10px] lg:text-xs font-mono uppercase tracking-wider text-slate-text">
-                Patient Enrollment
-              </span>
-            </div>
-            <img
-              src="/photos/hero-enrollment.jpg"
-              alt="Clinical team reviewing patient enrollment data"
-              className="w-full h-40 lg:h-48 object-cover"
-              loading="eager"
-            />
-          </div>
-
-          {/* Card 2 - Middle */}
-          <div className="ui-card w-[85%] sm:w-[75%] lg:w-[80%] lg:absolute lg:top-[28%] lg:right-[8%] glass-card rounded-xl lg:rounded-2xl overflow-hidden logo-border-left gpu-accelerated">
-            <div className="bg-white/5 px-3 lg:px-4 py-1.5 lg:py-2 border-b border-white/10">
-              <span className="text-[10px] lg:text-xs font-mono uppercase tracking-wider text-slate-text">
-                Site Monitoring
-              </span>
-            </div>
+          {/* Product image */}
+          <div className="ui-card w-[92%] sm:w-[85%] lg:w-full lg:absolute lg:inset-0 glass-card rounded-2xl overflow-hidden gradient-border gpu-accelerated">
             <img
               src="/photos/hero-monitoring.jpg"
-              alt="Monitor reviewing clinical site performance"
-              className="w-full h-40 lg:h-48 object-cover"
-              loading="lazy"
-            />
-          </div>
-
-          {/* Card 3 - Bottom */}
-          <div className="ui-card w-[80%] sm:w-[70%] lg:w-[75%] lg:absolute lg:top-[56%] lg:right-[4%] glass-card rounded-xl lg:rounded-2xl overflow-hidden logo-border-left gpu-accelerated">
-            <div className="bg-white/5 px-3 lg:px-4 py-1.5 lg:py-2 border-b border-white/10">
-              <span className="text-[10px] lg:text-xs font-mono uppercase tracking-wider text-slate-text">
-                eTMF Document Viewer
-              </span>
-            </div>
-            <img
-              src="/photos/hero-documents.jpg"
-              alt="Reviewing trial master file documents"
-              className="w-full h-40 lg:h-48 object-cover"
-              loading="lazy"
+              alt="Clinical operations team using the AIClinTrack platform"
+              className="w-full h-56 sm:h-72 lg:h-full object-cover"
+              loading="eager"
             />
           </div>
         </div>

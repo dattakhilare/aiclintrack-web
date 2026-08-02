@@ -32,7 +32,6 @@ export default function AILayer() {
   const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
-  const uiCardRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
@@ -75,22 +74,6 @@ export default function AILayer() {
           }
         );
       }
-
-      gsap.fromTo(
-        uiCardRef.current,
-        { y: 50, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.6,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: uiCardRef.current,
-            start: 'top 85%',
-            toggleActions: 'play none none reverse',
-          },
-        }
-      );
     }, section);
 
     return () => ctx.revert();
@@ -119,84 +102,62 @@ export default function AILayer() {
         </svg>
       </div>
 
-      <div className="relative z-10 px-4 sm:px-6 lg:px-[7vw]">
-        <div className="flex flex-col lg:flex-row lg:items-center lg:gap-12">
-          {/* Left content */}
-          <div className="flex-1">
-            {/* Headline */}
-            <div ref={contentRef} className="text-center lg:text-left mb-8 gpu-accelerated">
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white">
-                Operational Intelligence on Our Roadmap
-              </h2>
-            </div>
+      {/* Right visual panel - hidden on mobile */}
+      <div className="hidden lg:block absolute right-0 top-0 w-[40vw] h-full">
+        <img
+          src="/photos/ai.jpg"
+          alt="Analyst reviewing operational trial data"
+          className="w-full h-full object-cover"
+          loading="lazy"
+        />
+        <div className="absolute inset-0 bg-gradient-to-l from-navy/40 to-navy" />
+      </div>
 
-            {/* AI features list */}
-            <div ref={listRef} className="space-y-3 lg:space-y-4 max-w-full lg:max-w-[36vw]">
-              {aiFeatures.map((feature, index) => (
-                <div
-                  key={index}
-                  className="ai-feature flex items-center gap-3 lg:gap-4 p-3 lg:p-4 glass-card rounded-xl gpu-accelerated"
-                >
-                  <div className="w-9 h-9 lg:w-10 lg:h-10 rounded-lg bg-logo-blue/10 flex items-center justify-center flex-shrink-0">
-                    <feature.icon className="w-4 h-4 lg:w-5 lg:h-5 text-logo-blue" />
-                  </div>
-                  <div className="text-left">
-                    <span className="text-white font-semibold text-sm lg:text-base">{feature.title}</span>
-                    <span className="text-slate-text ml-1 lg:ml-2 text-sm lg:text-base">{feature.description}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
+      {/* Mobile visual */}
+      <div className="lg:hidden w-full h-48 sm:h-56 mb-8 px-4 sm:px-6">
+        <div className="relative h-full w-full rounded-xl overflow-hidden gradient-border">
+          <img
+            src="/photos/ai.jpg"
+            alt="Analyst reviewing operational trial data"
+            className="w-full h-full object-cover"
+            loading="lazy"
+          />
+        </div>
+      </div>
 
-            {/* AI badge */}
-            <div className="mt-6 lg:mt-8 inline-flex items-center gap-2 px-3 lg:px-4 py-2 lg:py-3 glass-card rounded-lg max-w-fit mx-auto lg:mx-0 gpu-accelerated">
-              <div className="w-2 h-2 rounded-full bg-logo-blue animate-pulse" />
-              <span className="text-[10px] lg:text-xs text-slate-text font-mono">
-                Roadmap intelligence is designed to stay human-reviewed and audit logged.
-              </span>
-            </div>
-          </div>
+      {/* Left content area */}
+      <div className="relative z-10 lg:mr-[42vw] px-4 sm:px-6 lg:pl-[7vw] lg:pr-[3vw]">
+        {/* Headline */}
+        <div ref={contentRef} className="text-center lg:text-left mb-8 gpu-accelerated">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white">
+            Operational Intelligence on Our Roadmap
+          </h2>
+        </div>
 
-          {/* Right content - Visuals */}
-          <div className="flex-1 mt-10 lg:mt-0">
-            {/* Scene - hidden on mobile */}
-            <div className="hidden lg:block mb-6 h-64 rounded-xl overflow-hidden gradient-border">
-              <img
-                src="/photos/ai.jpg"
-                alt="Analyst reviewing operational data in the lab"
-                className="w-full h-full object-cover"
-                loading="lazy"
-              />
-            </div>
-
-            {/* Mobile scene */}
-            <div className="lg:hidden mb-6 h-48 rounded-xl overflow-hidden gradient-border">
-              <img
-                src="/photos/ai.jpg"
-                alt="Analyst reviewing operational data in the lab"
-                className="w-full h-full object-cover"
-                loading="lazy"
-              />
-            </div>
-
-            {/* UI Card */}
+        {/* AI features list */}
+        <div ref={listRef} className="space-y-3 lg:space-y-4 max-w-full lg:max-w-[44vw]">
+          {aiFeatures.map((feature, index) => (
             <div
-              ref={uiCardRef}
-              className="glass-card rounded-xl lg:rounded-2xl overflow-hidden logo-border-left gpu-accelerated"
+              key={index}
+              className="ai-feature flex items-center gap-3 lg:gap-4 p-3 lg:p-4 glass-card rounded-xl gpu-accelerated"
             >
-              <div className="bg-white/5 px-3 lg:px-4 py-2 border-b border-white/10">
-                <span className="text-[10px] lg:text-xs font-mono uppercase tracking-wider text-slate-text">
-                  Operational Overview (Roadmap)
-                </span>
+              <div className="w-9 h-9 lg:w-10 lg:h-10 rounded-lg bg-logo-blue/10 flex items-center justify-center flex-shrink-0">
+                <feature.icon className="w-4 h-4 lg:w-5 lg:h-5 text-logo-blue" />
               </div>
-              <img
-                src="/photos/ai-dashboard.jpg"
-                alt="Operational overview analytics"
-                className="w-full h-44 lg:h-52 object-cover"
-                loading="lazy"
-              />
+              <div className="text-left">
+                <span className="text-white font-semibold text-sm lg:text-base">{feature.title}</span>
+                <span className="text-slate-text ml-1 lg:ml-2 text-sm lg:text-base">{feature.description}</span>
+              </div>
             </div>
-          </div>
+          ))}
+        </div>
+
+        {/* AI badge */}
+        <div className="mt-6 lg:mt-8 inline-flex items-center gap-2 px-3 lg:px-4 py-2 lg:py-3 glass-card rounded-lg max-w-fit mx-auto lg:mx-0 gpu-accelerated">
+          <div className="w-2 h-2 rounded-full bg-logo-blue animate-pulse" />
+          <span className="text-[10px] lg:text-xs text-slate-text font-mono">
+            Roadmap intelligence is designed to stay human-reviewed and audit logged.
+          </span>
         </div>
       </div>
     </section>
