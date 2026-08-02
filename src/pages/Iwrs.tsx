@@ -41,6 +41,7 @@ export default function Iwrs() {
         status="Status: Prototype / in active development"
         primaryCta={{ label: 'Talk to us about the roadmap', to: '/contact' }}
         secondaryCta={{ label: 'Explore what is available today', to: '/ctms' }}
+        image={{ src: '/photos/page-iwrs.jpg', alt: 'Laboratory setup for randomization and trial supply' }}
       >
         <div className="mt-8">
           <Breadcrumbs trail={[{ name: 'IWRS', path: '/iwrs' }]} />

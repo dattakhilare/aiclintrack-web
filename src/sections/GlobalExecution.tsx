@@ -152,7 +152,7 @@ export default function GlobalExecution() {
             <div className="mb-6 h-48 lg:h-64 rounded-xl overflow-hidden gradient-border">
               <img
                 src="/photos/global.jpg"
-                alt="Multi-country study team collaborating"
+                alt="Global clinical operations monitored across regions"
                 className="w-full h-full object-cover"
                 loading="lazy"
               />

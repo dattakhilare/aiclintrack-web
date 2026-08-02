@@ -191,6 +191,7 @@ export default function Ctms() {
         lead="AIClinTrack CTMS helps sponsors, CROs and clinical operations teams manage study setup, sites, monitoring, milestones and clinical oversight — with compliance-ready controls and audit-ready activity history."
         primaryCta={{ label: 'Request an AIClinTrack demo', to: '/demo' }}
         secondaryCta={{ label: 'Contact our team', to: '/contact' }}
+        image={{ src: '/photos/page-ctms.jpg', alt: 'Clinical operations team reviewing study performance' }}
       >
         <div className="mt-8">
           <Breadcrumbs trail={[{ name: 'CTMS', path: '/ctms' }]} />

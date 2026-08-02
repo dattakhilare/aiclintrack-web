@@ -55,6 +55,7 @@ export function MarketingHero({
   primaryCta,
   secondaryCta,
   status,
+  image,
   children,
 }: {
   eyebrow: string;
@@ -63,6 +64,7 @@ export function MarketingHero({
   primaryCta: Cta;
   secondaryCta?: Cta;
   status?: string;
+  image?: { src: string; alt: string };
   children?: ReactNode;
 }) {
   return (
@@ -116,6 +118,18 @@ export function MarketingHero({
         </div>
         {children}
       </div>
+      {image && (
+        <div className="relative z-10 mt-10 px-4 sm:px-6 lg:px-[7vw]">
+          <div className="max-w-5xl rounded-2xl overflow-hidden gradient-border">
+            <img
+              src={image.src}
+              alt={image.alt}
+              className="w-full h-48 sm:h-64 lg:h-80 object-cover"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      )}
     </section>
   );
 }

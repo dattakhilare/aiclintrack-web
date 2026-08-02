@@ -41,6 +41,7 @@ export default function Edc() {
         status="Status: Prototype / in active development"
         primaryCta={{ label: 'Talk to us about the roadmap', to: '/contact' }}
         secondaryCta={{ label: 'Explore what is available today', to: '/ctms' }}
+        image={{ src: '/photos/page-edc.jpg', alt: 'Clinical data capture on a connected device' }}
       >
         <div className="mt-8">
           <Breadcrumbs trail={[{ name: 'EDC', path: '/edc' }]} />

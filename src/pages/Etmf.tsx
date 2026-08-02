@@ -110,6 +110,7 @@ export default function Etmf() {
         lead="Organize clinical trial documents, version history and quality workflows with AIClinTrack’s eTMF foundation for sponsors and CROs — with access control and audit-ready activity records."
         primaryCta={{ label: 'Request an AIClinTrack demo', to: '/demo' }}
         secondaryCta={{ label: 'Explore AIClinTrack CTMS', to: '/ctms' }}
+        image={{ src: '/photos/page-etmf.jpg', alt: 'Reviewing clinical trial documents on screen' }}
       >
         <div className="mt-8">
           <Breadcrumbs trail={[{ name: 'eTMF', path: '/etmf' }]} />

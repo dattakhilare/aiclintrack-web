@@ -1,4 +1,4 @@
-import { Mail, Phone, MapPin } from 'lucide-react';
+import { Mail, Phone, MapPin, Globe } from 'lucide-react';
 import {
   Breadcrumbs,
   MarketingHero,
@@ -18,6 +18,7 @@ export default function Contact() {
         lead="Have a question about our clinical trial management software, the eTMF foundation or an evolving capability? Send us a message and we’ll get back to you."
         primaryCta={{ label: 'Request an AIClinTrack demo', to: '/demo' }}
         secondaryCta={{ label: 'Explore AIClinTrack CTMS', to: '/ctms' }}
+        image={{ src: '/photos/page-contact.jpg', alt: 'Global clinical operations and reach' }}
       >
         <div className="mt-8">
           <Breadcrumbs trail={[{ name: 'Contact', path: '/contact' }]} />
@@ -55,6 +56,10 @@ export default function Contact() {
                 <li className="flex items-center gap-3 text-slate-text">
                   <MapPin className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
                   <span className="text-sm">Pune, India</span>
+                </li>
+                <li className="flex items-center gap-3 text-slate-text">
+                  <Globe className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+                  <span className="text-sm">Sales representatives available in Dubai and Vietnam</span>
                 </li>
               </ul>
             </div>
