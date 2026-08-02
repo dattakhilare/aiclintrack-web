@@ -2,7 +2,6 @@ import { useRef, useLayoutEffect } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Server, Lock, Database, Archive, ShieldCheck, FileBadge } from 'lucide-react';
-import { SidePanelVisual } from '@/components/visuals/ProductVisuals';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -91,14 +90,24 @@ export default function Infrastructure() {
     >
       {/* Left visual panel - hidden on mobile */}
       <div className="hidden lg:block absolute left-0 top-0 w-[40vw] h-full">
-        <SidePanelVisual variant="security" />
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent to-navy" />
+        <img
+          src="/photos/security.jpg"
+          alt="Secure data center server"
+          className="w-full h-full object-cover"
+          loading="lazy"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy/40 to-navy" />
       </div>
 
       {/* Mobile visual */}
       <div className="lg:hidden w-full h-48 sm:h-56 mb-8 px-4 sm:px-6">
-        <div className="h-full w-full rounded-xl overflow-hidden gradient-border">
-          <SidePanelVisual variant="security" />
+        <div className="relative h-full w-full rounded-xl overflow-hidden gradient-border">
+          <img
+            src="/photos/security.jpg"
+            alt="Secure data center server"
+            className="w-full h-full object-cover"
+            loading="lazy"
+          />
         </div>
       </div>
 

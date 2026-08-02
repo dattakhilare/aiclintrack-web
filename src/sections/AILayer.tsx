@@ -2,7 +2,6 @@ import { useRef, useLayoutEffect } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { AlertTriangle, Clock, TrendingDown, Activity } from 'lucide-react';
-import { SidePanelVisual, LineChart } from '@/components/visuals/ProductVisuals';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -160,14 +159,24 @@ export default function AILayer() {
 
           {/* Right content - Visuals */}
           <div className="flex-1 mt-10 lg:mt-0">
-            {/* Animated scene - hidden on mobile */}
+            {/* Scene - hidden on mobile */}
             <div className="hidden lg:block mb-6 h-64 rounded-xl overflow-hidden gradient-border">
-              <SidePanelVisual variant="ai" />
+              <img
+                src="/photos/ai.jpg"
+                alt="Analyst reviewing operational data in the lab"
+                className="w-full h-full object-cover"
+                loading="lazy"
+              />
             </div>
 
             {/* Mobile scene */}
             <div className="lg:hidden mb-6 h-48 rounded-xl overflow-hidden gradient-border">
-              <SidePanelVisual variant="ai" />
+              <img
+                src="/photos/ai.jpg"
+                alt="Analyst reviewing operational data in the lab"
+                className="w-full h-full object-cover"
+                loading="lazy"
+              />
             </div>
 
             {/* UI Card */}
@@ -180,9 +189,12 @@ export default function AILayer() {
                   Operational Overview (Roadmap)
                 </span>
               </div>
-              <div className="p-3 lg:p-4">
-                <LineChart label="Operational overview trend" />
-              </div>
+              <img
+                src="/photos/ai-dashboard.jpg"
+                alt="Operational overview analytics"
+                className="w-full h-44 lg:h-52 object-cover"
+                loading="lazy"
+              />
             </div>
           </div>
         </div>

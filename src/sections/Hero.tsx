@@ -4,7 +4,6 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
-import { EnrollmentChart, LineChart, DocList } from '@/components/visuals/ProductVisuals';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -91,7 +90,7 @@ export default function Hero() {
       />
 
       {/* Content container */}
-      <div className="relative z-10 w-full min-h-screen flex flex-col lg:flex-row items-center px-4 sm:px-6 lg:px-0 py-20 lg:py-0">
+      <div className="relative z-10 w-full min-h-screen flex flex-col lg:flex-row items-center px-4 sm:px-6 lg:px-0 pt-28 pb-16 lg:py-28">
         {/* Left content */}
         <div ref={contentRef} className="w-full lg:max-w-[50%] lg:pl-[7vw] text-center lg:text-left gpu-accelerated">
           {/* Label */}
@@ -191,9 +190,12 @@ export default function Hero() {
                 Patient Enrollment
               </span>
             </div>
-            <div className="p-3 lg:p-4">
-              <EnrollmentChart />
-            </div>
+            <img
+              src="/photos/hero-enrollment.jpg"
+              alt="Clinical team reviewing patient enrollment data"
+              className="w-full h-40 lg:h-48 object-cover"
+              loading="eager"
+            />
           </div>
 
           {/* Card 2 - Middle */}
@@ -203,9 +205,12 @@ export default function Hero() {
                 Site Monitoring
               </span>
             </div>
-            <div className="p-3 lg:p-4">
-              <LineChart label="Site monitoring trend" />
-            </div>
+            <img
+              src="/photos/hero-monitoring.jpg"
+              alt="Monitor reviewing clinical site performance"
+              className="w-full h-40 lg:h-48 object-cover"
+              loading="lazy"
+            />
           </div>
 
           {/* Card 3 - Bottom */}
@@ -215,9 +220,12 @@ export default function Hero() {
                 eTMF Document Viewer
               </span>
             </div>
-            <div className="p-3 lg:p-4">
-              <DocList />
-            </div>
+            <img
+              src="/photos/hero-documents.jpg"
+              alt="Reviewing trial master file documents"
+              className="w-full h-40 lg:h-48 object-cover"
+              loading="lazy"
+            />
           </div>
         </div>
       </div>

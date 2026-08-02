@@ -1,17 +1,16 @@
 import { useRef, useLayoutEffect } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { PreviewMock, type PreviewKind } from '@/components/visuals/ProductVisuals';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const previewCards: { title: string; kind: PreviewKind }[] = [
-  { title: 'CTMS Site Activation', kind: 'bars' },
-  { title: 'Regulatory Dashboard', kind: 'table' },
-  { title: 'Audit Trail', kind: 'docs' },
-  { title: 'eTMF Viewer', kind: 'docs' },
-  { title: 'EDC Entry Screen', kind: 'grid' },
-  { title: 'IWRS Randomization', kind: 'line' },
+const previewCards: { title: string; image: string; alt: string }[] = [
+  { title: 'CTMS Site Activation', image: '/photos/preview-ctms.jpg', alt: 'CTMS site activation' },
+  { title: 'Regulatory Dashboard', image: '/photos/preview-regulatory.jpg', alt: 'Regulatory dashboard' },
+  { title: 'Audit Trail', image: '/photos/preview-audit.jpg', alt: 'Audit trail records' },
+  { title: 'eTMF Viewer', image: '/photos/preview-etmf.jpg', alt: 'eTMF document viewer' },
+  { title: 'EDC Entry Screen', image: '/photos/preview-edc.jpg', alt: 'EDC data entry screen' },
+  { title: 'IWRS Randomization', image: '/photos/preview-iwrs.jpg', alt: 'IWRS randomization samples' },
 ];
 
 export default function PreviewStrip() {
@@ -100,8 +99,13 @@ export default function PreviewStrip() {
               {/* Logo blue accent line */}
               <div className="absolute top-0 left-0 w-full h-[3px] bg-logo-blue" />
 
-              <div className="relative overflow-hidden h-36 sm:h-40 lg:h-44 p-3">
-                <PreviewMock kind={card.kind} />
+              <div className="relative overflow-hidden h-36 sm:h-40 lg:h-44">
+                <img
+                  src={card.image}
+                  alt={card.alt}
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy/60 via-transparent to-transparent pointer-events-none" />
               </div>
 

@@ -2,7 +2,6 @@ import { useRef, useLayoutEffect } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Globe, MapPin, Building2, BarChart3 } from 'lucide-react';
-import { GlobeVisual, StatusTable } from '@/components/visuals/ProductVisuals';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -149,9 +148,14 @@ export default function GlobalExecution() {
 
           {/* Right content - Visuals */}
           <div className="flex-1 mt-10 lg:mt-0">
-            {/* Animated globe */}
-            <div className="mb-6 h-48 lg:h-64">
-              <GlobeVisual className="h-full" />
+            {/* Global collaboration */}
+            <div className="mb-6 h-48 lg:h-64 rounded-xl overflow-hidden gradient-border">
+              <img
+                src="/photos/global.jpg"
+                alt="Multi-country study team collaborating"
+                className="w-full h-full object-cover"
+                loading="lazy"
+              />
             </div>
 
             {/* UI Card */}
@@ -164,9 +168,12 @@ export default function GlobalExecution() {
                   Regulatory Dashboard
                 </span>
               </div>
-              <div className="p-3 lg:p-4">
-                <StatusTable />
-              </div>
+              <img
+                src="/photos/regulatory.jpg"
+                alt="Regulatory reporting dashboard"
+                className="w-full h-44 lg:h-52 object-cover"
+                loading="lazy"
+              />
             </div>
           </div>
         </div>
