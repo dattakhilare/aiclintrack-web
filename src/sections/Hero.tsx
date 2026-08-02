@@ -186,8 +186,8 @@ export default function Hero() {
           {/* Product image */}
           <div className="ui-card w-[92%] sm:w-[85%] lg:w-full lg:absolute lg:inset-0 glass-card rounded-2xl overflow-hidden gradient-border gpu-accelerated">
             <img
-              src="/photos/hero-monitoring.jpg"
-              alt="Clinical operations team using the AIClinTrack platform"
+              src="/photos/hero-clinic.jpg"
+              alt="Clinical research team reviewing study data on the AIClinTrack platform"
               className="w-full h-56 sm:h-72 lg:h-full object-cover"
               loading="eager"
             />
