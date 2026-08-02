@@ -1,16 +1,17 @@
 import { useRef, useLayoutEffect } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { PreviewMock, type PreviewKind } from '@/components/visuals/ProductVisuals';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const previewCards = [
-  { title: 'CTMS Site Activation', image: '/preview_ctms.jpg' },
-  { title: 'Regulatory Dashboard', image: '/preview_regulatory.jpg' },
-  { title: 'Audit Trail', image: '/preview_audit.jpg' },
-  { title: 'eTMF Viewer', image: '/preview_etmf.jpg' },
-  { title: 'EDC Entry Screen', image: '/preview_edc.jpg' },
-  { title: 'IWRS Randomization', image: '/preview_iwrs.jpg' },
+const previewCards: { title: string; kind: PreviewKind }[] = [
+  { title: 'CTMS Site Activation', kind: 'bars' },
+  { title: 'Regulatory Dashboard', kind: 'table' },
+  { title: 'Audit Trail', kind: 'docs' },
+  { title: 'eTMF Viewer', kind: 'docs' },
+  { title: 'EDC Entry Screen', kind: 'grid' },
+  { title: 'IWRS Randomization', kind: 'line' },
 ];
 
 export default function PreviewStrip() {
@@ -99,14 +100,9 @@ export default function PreviewStrip() {
               {/* Logo blue accent line */}
               <div className="absolute top-0 left-0 w-full h-[3px] bg-logo-blue" />
 
-              <div className="relative overflow-hidden">
-                <img
-                  src={card.image}
-                  alt={card.title}
-                  className="w-full h-36 sm:h-40 lg:h-44 object-cover"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy/80 via-transparent to-transparent" />
+              <div className="relative overflow-hidden h-36 sm:h-40 lg:h-44 p-3">
+                <PreviewMock kind={card.kind} />
+                <div className="absolute inset-0 bg-gradient-to-t from-navy/60 via-transparent to-transparent pointer-events-none" />
               </div>
 
               <div className="p-3 lg:p-4">

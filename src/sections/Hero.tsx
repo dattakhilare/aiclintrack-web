@@ -4,6 +4,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
+import { EnrollmentChart, LineChart, DocList } from '@/components/visuals/ProductVisuals';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -190,13 +191,9 @@ export default function Hero() {
                 Patient Enrollment
               </span>
             </div>
-            <img
-              src="/hero_ui_card_01.jpg"
-              alt="AIClinTrack CTMS patient enrollment dashboard"
-              className="w-full h-auto object-cover"
-              loading="eager"
-              fetchPriority="high"
-            />
+            <div className="p-3 lg:p-4">
+              <EnrollmentChart />
+            </div>
           </div>
 
           {/* Card 2 - Middle */}
@@ -206,12 +203,9 @@ export default function Hero() {
                 Site Monitoring
               </span>
             </div>
-            <img
-              src="/hero_ui_card_02.jpg"
-              alt="AIClinTrack site monitoring overview"
-              className="w-full h-auto object-cover"
-              loading="lazy"
-            />
+            <div className="p-3 lg:p-4">
+              <LineChart label="Site monitoring trend" />
+            </div>
           </div>
 
           {/* Card 3 - Bottom */}
@@ -221,12 +215,9 @@ export default function Hero() {
                 eTMF Document Viewer
               </span>
             </div>
-            <img
-              src="/hero_ui_card_03.jpg"
-              alt="AIClinTrack eTMF document viewer"
-              className="w-full h-auto object-cover"
-              loading="lazy"
-            />
+            <div className="p-3 lg:p-4">
+              <DocList />
+            </div>
           </div>
         </div>
       </div>

@@ -2,6 +2,7 @@ import { useRef, useLayoutEffect } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { AlertTriangle, Clock, TrendingDown, Activity } from 'lucide-react';
+import { SidePanelVisual, LineChart } from '@/components/visuals/ProductVisuals';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -157,26 +158,16 @@ export default function AILayer() {
             </div>
           </div>
 
-          {/* Right content - Image and UI Card */}
+          {/* Right content - Visuals */}
           <div className="flex-1 mt-10 lg:mt-0">
-            {/* Image - hidden on mobile */}
-            <div className="hidden lg:block mb-6">
-              <img
-                src="/section3_lab.jpg"
-                alt="Laboratory scene"
-                className="w-full h-64 object-cover rounded-xl"
-                loading="lazy"
-              />
+            {/* Animated scene - hidden on mobile */}
+            <div className="hidden lg:block mb-6 h-64 rounded-xl overflow-hidden gradient-border">
+              <SidePanelVisual variant="ai" />
             </div>
 
-            {/* Mobile image */}
-            <div className="lg:hidden mb-6">
-              <img
-                src="/section3_lab.jpg"
-                alt="Laboratory scene"
-                className="w-full h-48 object-cover rounded-xl"
-                loading="lazy"
-              />
+            {/* Mobile scene */}
+            <div className="lg:hidden mb-6 h-48 rounded-xl overflow-hidden gradient-border">
+              <SidePanelVisual variant="ai" />
             </div>
 
             {/* UI Card */}
@@ -189,12 +180,9 @@ export default function AILayer() {
                   Operational Overview (Roadmap)
                 </span>
               </div>
-              <img
-                src="/ai_dashboard.jpg"
-                alt="AIClinTrack operational overview dashboard"
-                className="w-full h-auto object-cover"
-                loading="lazy"
-              />
+              <div className="p-3 lg:p-4">
+                <LineChart label="Operational overview trend" />
+              </div>
             </div>
           </div>
         </div>

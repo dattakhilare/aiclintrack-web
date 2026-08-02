@@ -2,6 +2,7 @@ import { useRef, useLayoutEffect } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Check, Shield, FileCheck, Lock, Users, History, FileSignature } from 'lucide-react';
+import { SidePanelVisual } from '@/components/visuals/ProductVisuals';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -71,25 +72,17 @@ export default function Compliance() {
       id="compliance"
       className="relative w-full py-16 lg:py-24 bg-transparent overflow-hidden z-40"
     >
-      {/* Left image panel - hidden on mobile */}
-      <div className="hidden lg:block absolute left-0 top-0 w-[40vw] h-full opacity-60">
-        <img
-          src="/section4_compliance.jpg"
-          alt="Compliance workspace"
-          className="w-full h-full object-cover"
-          loading="lazy"
-        />
+      {/* Left visual panel - hidden on mobile */}
+      <div className="hidden lg:block absolute left-0 top-0 w-[40vw] h-full">
+        <SidePanelVisual variant="compliance" />
         <div className="absolute inset-0 bg-gradient-to-r from-transparent to-navy" />
       </div>
 
-      {/* Mobile image */}
+      {/* Mobile visual */}
       <div className="lg:hidden w-full h-48 sm:h-56 mb-8 px-4 sm:px-6">
-        <img
-          src="/section4_compliance.jpg"
-          alt="Compliance workspace"
-          className="w-full h-full object-cover rounded-xl"
-          loading="lazy"
-        />
+        <div className="h-full w-full rounded-xl overflow-hidden gradient-border">
+          <SidePanelVisual variant="compliance" />
+        </div>
       </div>
 
       {/* Right content area */}
