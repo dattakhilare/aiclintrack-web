@@ -1,4 +1,4 @@
-import { Mail } from 'lucide-react';
+import { Mail, Phone, MapPin } from 'lucide-react';
 import {
   Breadcrumbs,
   MarketingHero,
@@ -32,14 +32,31 @@ export default function Contact() {
               intro="Tell us how we can help. We support sponsors, CROs and clinical operations teams evaluating AIClinTrack."
             />
             <div className="glass-card rounded-2xl p-6 max-w-md">
-              <p className="text-sm text-slate-text mb-2">Prefer to email us directly?</p>
-              <a
-                href={`mailto:${CONTACT_EMAIL}`}
-                className="inline-flex items-center gap-2 text-logo-light hover:text-white transition-colors"
-              >
-                <Mail className="w-4 h-4" aria-hidden="true" />
-                <span className="font-mono text-sm">{CONTACT_EMAIL}</span>
-              </a>
+              <p className="text-sm text-slate-text mb-4">Prefer to reach us directly?</p>
+              <ul className="space-y-3">
+                <li>
+                  <a
+                    href={`mailto:${CONTACT_EMAIL}`}
+                    className="inline-flex items-center gap-3 text-logo-light hover:text-white transition-colors"
+                  >
+                    <Mail className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+                    <span className="font-mono text-sm">{CONTACT_EMAIL}</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="tel:+919834539070"
+                    className="inline-flex items-center gap-3 text-slate-text hover:text-white transition-colors"
+                  >
+                    <Phone className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+                    <span className="font-mono text-sm">+91 98345 39070</span>
+                  </a>
+                </li>
+                <li className="flex items-center gap-3 text-slate-text">
+                  <MapPin className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+                  <span className="text-sm">Pune, India</span>
+                </li>
+              </ul>
             </div>
           </div>
 

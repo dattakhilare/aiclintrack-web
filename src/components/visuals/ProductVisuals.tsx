@@ -7,6 +7,10 @@ import {
   FlaskConical,
   Globe2,
   Stethoscope,
+  ClipboardList,
+  FolderOpen,
+  LayoutGrid,
+  Settings,
 } from 'lucide-react';
 
 /**
@@ -77,11 +81,11 @@ function Defs() {
 /* Bar chart (enrollment)                                              */
 /* ------------------------------------------------------------------ */
 
-export function EnrollmentChart() {
+export function EnrollmentChart({ className = 'w-full h-auto' }: { className?: string }) {
   const reduce = useReducedMotion();
   const bars = [0.45, 0.62, 0.5, 0.78, 0.9, 0.7, 1];
   return (
-    <svg viewBox="0 0 300 150" className="w-full h-auto" role="img" aria-label="Enrollment trend">
+    <svg viewBox="0 0 300 150" className={className} preserveAspectRatio="xMidYMid meet" role="img" aria-label="Enrollment trend">
       <Defs />
       {[0, 1, 2, 3].map((i) => (
         <line
@@ -127,11 +131,11 @@ export function EnrollmentChart() {
 /* Line chart (site monitoring / AI trend)                             */
 /* ------------------------------------------------------------------ */
 
-export function LineChart({ label = 'trend' }: { label?: string }) {
+export function LineChart({ label = 'trend', className = 'w-full h-auto' }: { label?: string; className?: string }) {
   const reduce = useReducedMotion();
   const d = 'M10 110 C 50 70, 70 120, 110 80 S 180 40, 220 70 S 280 30, 290 45';
   return (
-    <svg viewBox="0 0 300 140" className="w-full h-auto" role="img" aria-label={label}>
+    <svg viewBox="0 0 300 140" className={className} preserveAspectRatio="xMidYMid meet" role="img" aria-label={label}>
       <Defs />
       {[0, 1, 2, 3].map((i) => (
         <line
@@ -292,17 +296,120 @@ export function GlobeVisual({ className = '' }: { className?: string }) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Large decorative side-panel scene                                   */
+/* Realistic product dashboard screenshot (side-panel scene)           */
 /* ------------------------------------------------------------------ */
 
-const variantMap = {
-  clinical: { Icon: Stethoscope, tint: C.blue },
-  compliance: { Icon: ShieldCheck, tint: C.violet },
-  security: { Icon: ServerCog, tint: C.cyan },
-  lab: { Icon: FlaskConical, tint: C.indigo },
-  global: { Icon: Globe2, tint: C.cyan },
-  ai: { Icon: Activity, tint: C.violet },
-} as const;
+type Kpi = { label: string; value: string; delta: string; up: boolean };
+type Row = { name: string; status: string; tone: string };
+
+const variantMap: Record<
+  string,
+  {
+    title: string;
+    Icon: typeof Activity;
+    tint: string;
+    chart: 'bars' | 'line';
+    kpis: [Kpi, Kpi, Kpi];
+    rows: [Row, Row, Row];
+  }
+> = {
+  clinical: {
+    title: 'Clinical Operations',
+    Icon: Stethoscope,
+    tint: C.blue,
+    chart: 'bars',
+    kpis: [
+      { label: 'Active sites', value: '128', delta: '+6', up: true },
+      { label: 'Enrolled', value: '1,842', delta: '+48', up: true },
+      { label: 'Open queries', value: '37', delta: '-12', up: false },
+    ],
+    rows: [
+      { name: 'Site 104 · Berlin', status: 'Active', tone: 'text-emerald-300 bg-emerald-400/10' },
+      { name: 'Site 210 · Pune', status: 'Activating', tone: 'text-aurora-cyan bg-cyan-400/10' },
+      { name: 'Site 087 · Tokyo', status: 'Screening', tone: 'text-aurora-violet bg-violet-400/10' },
+    ],
+  },
+  compliance: {
+    title: 'Compliance Center',
+    Icon: ShieldCheck,
+    tint: C.violet,
+    chart: 'line',
+    kpis: [
+      { label: '21 CFR Part 11', value: 'Ready', delta: 'OK', up: true },
+      { label: 'Audit trail', value: '100%', delta: '+0', up: true },
+      { label: 'E-signatures', value: '24', delta: '+3', up: true },
+    ],
+    rows: [
+      { name: 'Access controls', status: 'Passed', tone: 'text-emerald-300 bg-emerald-400/10' },
+      { name: 'Audit log integrity', status: 'Verified', tone: 'text-emerald-300 bg-emerald-400/10' },
+      { name: 'Validation pack', status: 'In review', tone: 'text-aurora-cyan bg-cyan-400/10' },
+    ],
+  },
+  security: {
+    title: 'Infrastructure',
+    Icon: ServerCog,
+    tint: C.cyan,
+    chart: 'line',
+    kpis: [
+      { label: 'Uptime', value: '99.9%', delta: '30d', up: true },
+      { label: 'Encryption', value: 'AES-256', delta: 'TLS', up: true },
+      { label: 'Backups', value: '24/7', delta: 'RPO', up: true },
+    ],
+    rows: [
+      { name: 'Primary region', status: 'Healthy', tone: 'text-emerald-300 bg-emerald-400/10' },
+      { name: 'Failover region', status: 'Standby', tone: 'text-aurora-cyan bg-cyan-400/10' },
+      { name: 'Data at rest', status: 'Encrypted', tone: 'text-emerald-300 bg-emerald-400/10' },
+    ],
+  },
+  lab: {
+    title: 'Operational Intelligence',
+    Icon: FlaskConical,
+    tint: C.indigo,
+    chart: 'line',
+    kpis: [
+      { label: 'Risk signals', value: '4', delta: '-2', up: false },
+      { label: 'KRIs tracked', value: '18', delta: '+1', up: true },
+      { label: 'QTL breaches', value: '0', delta: '0', up: true },
+    ],
+    rows: [
+      { name: 'Enrollment risk', status: 'Watch', tone: 'text-aurora-cyan bg-cyan-400/10' },
+      { name: 'Query aging', status: 'On track', tone: 'text-emerald-300 bg-emerald-400/10' },
+      { name: 'Protocol deviations', status: 'Review', tone: 'text-aurora-violet bg-violet-400/10' },
+    ],
+  },
+  global: {
+    title: 'Global Studies',
+    Icon: Globe2,
+    tint: C.cyan,
+    chart: 'bars',
+    kpis: [
+      { label: 'Countries', value: '14', delta: '+2', up: true },
+      { label: 'Sites', value: '128', delta: '+6', up: true },
+      { label: 'Regions', value: '5', delta: '+0', up: true },
+    ],
+    rows: [
+      { name: 'India', status: 'Approved', tone: 'text-emerald-300 bg-emerald-400/10' },
+      { name: 'Germany', status: 'In review', tone: 'text-aurora-cyan bg-cyan-400/10' },
+      { name: 'Brazil', status: 'Submitted', tone: 'text-aurora-violet bg-violet-400/10' },
+    ],
+  },
+  ai: {
+    title: 'Operational Intelligence',
+    Icon: Activity,
+    tint: C.violet,
+    chart: 'line',
+    kpis: [
+      { label: 'Risk signals', value: '4', delta: '-2', up: false },
+      { label: 'KRIs tracked', value: '18', delta: '+1', up: true },
+      { label: 'On-time %', value: '92%', delta: '+4', up: true },
+    ],
+    rows: [
+      { name: 'Enrollment forecast', status: 'On track', tone: 'text-emerald-300 bg-emerald-400/10' },
+      { name: 'Site performance', status: 'Watch', tone: 'text-aurora-cyan bg-cyan-400/10' },
+      { name: 'Data quality', status: 'Review', tone: 'text-aurora-violet bg-violet-400/10' },
+    ],
+  },
+};
 
 export function SidePanelVisual({
   variant,
@@ -312,56 +419,108 @@ export function SidePanelVisual({
   className?: string;
 }) {
   const reduce = useReducedMotion();
-  const { Icon, tint } = variantMap[variant];
+  const cfg = variantMap[variant];
+  const NavIcons = [cfg.Icon, ClipboardList, FolderOpen, LayoutGrid, Settings];
+
   return (
-    <div className={`relative h-full w-full overflow-hidden ${className}`} aria-hidden="true">
+    <div
+      className={`relative flex h-full w-full items-center justify-center overflow-hidden p-4 lg:p-6 ${className}`}
+      aria-hidden="true"
+    >
       {/* Aurora wash */}
       <div
         className="absolute inset-0"
         style={{
-          background: `radial-gradient(circle at 40% 35%, ${tint}33, transparent 60%), radial-gradient(circle at 70% 80%, ${C.violet}22, transparent 60%)`,
+          background: `radial-gradient(circle at 35% 30%, ${cfg.tint}2e, transparent 60%), radial-gradient(circle at 75% 85%, ${C.violet}22, transparent 60%)`,
         }}
       />
-      {/* Rotating rings */}
+
+      {/* Floating app window */}
       <motion.div
-        className="absolute left-1/2 top-1/2 h-[70%] aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10"
-        animate={reduce ? {} : { rotate: 360 }}
-        transition={reduce ? {} : { duration: 40, repeat: Infinity, ease: 'linear' }}
-      >
-        <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-aurora-cyan shadow-glow-cyan" />
-      </motion.div>
-      <motion.div
-        className="absolute left-1/2 top-1/2 h-[48%] aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10"
-        animate={reduce ? {} : { rotate: -360 }}
-        transition={reduce ? {} : { duration: 28, repeat: Infinity, ease: 'linear' }}
-      >
-        <span className="absolute -bottom-1.5 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-aurora-violet shadow-glow-violet" />
-      </motion.div>
-      {/* Center icon */}
-      <motion.div
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+        className="relative z-10 flex h-full max-h-[380px] w-full max-w-[440px] flex-col overflow-hidden rounded-xl glass-card shadow-glow-lg"
         animate={reduce ? {} : { y: [-6, 6, -6] }}
-        transition={reduce ? {} : { duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+        transition={reduce ? {} : { duration: 7, repeat: Infinity, ease: 'easeInOut' }}
       >
-        <div className="flex h-20 w-20 items-center justify-center rounded-2xl gradient-border bg-navy-panel/70 backdrop-blur">
-          <Icon className="h-9 w-9 text-white" />
+        {/* Title bar */}
+        <div className="flex flex-shrink-0 items-center gap-2 border-b border-white/10 bg-white/5 px-3 py-2">
+          <span className="flex gap-1">
+            <span className="h-2 w-2 rounded-full bg-aurora-pink/70" />
+            <span className="h-2 w-2 rounded-full bg-aurora-cyan/70" />
+            <span className="h-2 w-2 rounded-full bg-aurora-violet/70" />
+          </span>
+          <span className="ml-1 text-[11px] font-semibold text-white/90">{cfg.title}</span>
+          <span className="ml-auto hidden h-4 w-20 rounded-full bg-white/10 sm:block" />
+          <span className="h-5 w-5 rounded-full bg-aurora-gradient" />
+        </div>
+
+        <div className="flex min-h-0 flex-1">
+          {/* Sidebar */}
+          <div className="flex w-9 flex-shrink-0 flex-col items-center gap-2 border-r border-white/10 bg-white/[0.03] py-3">
+            {NavIcons.map((NavIcon, i) => (
+              <div
+                key={i}
+                className={`flex h-6 w-6 items-center justify-center rounded-md ${
+                  i === 0 ? 'bg-aurora-gradient text-white' : 'text-slate-text/70'
+                }`}
+              >
+                <NavIcon className="h-3.5 w-3.5" />
+              </div>
+            ))}
+          </div>
+
+          {/* Main content */}
+          <div className="flex min-h-0 flex-1 flex-col gap-2 p-2.5">
+            {/* KPI cards */}
+            <div className="grid flex-shrink-0 grid-cols-3 gap-1.5">
+              {cfg.kpis.map((k) => (
+                <div key={k.label} className="rounded-lg border border-white/5 bg-white/5 px-2 py-1.5">
+                  <div className="truncate text-[8px] uppercase tracking-wide text-slate-text/80">
+                    {k.label}
+                  </div>
+                  <div className="mt-0.5 flex items-baseline gap-1">
+                    <span className="text-[13px] font-bold leading-none text-white">{k.value}</span>
+                    <span
+                      className={`text-[8px] font-mono ${
+                        k.up ? 'text-emerald-300' : 'text-aurora-pink'
+                      }`}
+                    >
+                      {k.delta}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Chart card */}
+            <div className="min-h-0 flex-1 rounded-lg border border-white/5 bg-white/5 p-1.5">
+              {cfg.chart === 'bars' ? (
+                <EnrollmentChart className="h-full w-full" />
+              ) : (
+                <LineChart className="h-full w-full" label={`${cfg.title} trend`} />
+              )}
+            </div>
+
+            {/* Rows */}
+            <div className="flex-shrink-0 space-y-1">
+              {cfg.rows.map((row, i) => (
+                <motion.div
+                  key={row.name}
+                  className="flex items-center justify-between rounded-md border border-white/5 bg-white/[0.04] px-2 py-1"
+                  animate={reduce ? {} : { opacity: [0.75, 1, 0.75] }}
+                  transition={reduce ? {} : { duration: 3, repeat: Infinity, delay: i * 0.4 }}
+                >
+                  <span className="truncate text-[9px] text-white/80">{row.name}</span>
+                  <span
+                    className={`ml-2 flex-shrink-0 rounded-full px-1.5 py-0.5 text-[8px] font-mono ${row.tone}`}
+                  >
+                    {row.status}
+                  </span>
+                </motion.div>
+              ))}
+            </div>
+          </div>
         </div>
       </motion.div>
-      {/* Floating chips */}
-      {[
-        { t: '18%', l: '14%', d: 0 },
-        { t: '68%', l: '20%', d: 1.2 },
-        { t: '30%', l: '72%', d: 0.6 },
-        { t: '74%', l: '68%', d: 1.8 },
-      ].map((p, i) => (
-        <motion.span
-          key={i}
-          className="absolute h-8 w-14 rounded-lg gradient-border"
-          style={{ top: p.t, left: p.l }}
-          animate={reduce ? {} : { y: [-8, 8, -8], opacity: [0.6, 1, 0.6] }}
-          transition={reduce ? {} : { duration: 5 + i, repeat: Infinity, ease: 'easeInOut', delay: p.d }}
-        />
-      ))}
     </div>
   );
 }

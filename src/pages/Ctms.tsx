@@ -8,6 +8,13 @@ import {
   Milestone,
   History,
   Gauge,
+  ClipboardCheck,
+  AlertTriangle,
+  SlidersHorizontal,
+  Radar,
+  FileText,
+  GraduationCap,
+  Wrench,
 } from 'lucide-react';
 import {
   Breadcrumbs,
@@ -72,6 +79,12 @@ const capabilities: Feature[] = [
     description:
       'Risk-based quality management capabilities are provided within the CTMS to support risk-based monitoring oversight.',
   },
+  {
+    icon: ClipboardCheck,
+    title: 'QMS (within CTMS)',
+    description:
+      'Quality management workflows — controlled documents, CAPAs, deviations and audit tracking — are built into the CTMS.',
+  },
 ];
 
 const audiences: Feature[] = [
@@ -115,6 +128,60 @@ const workflow = [
   },
 ];
 
+const rbqmFeatures: Feature[] = [
+  {
+    icon: Radar,
+    title: 'Centralized risk assessment',
+    description:
+      'Maintain a study-level risk register so operational, quality and safety risks are identified and tracked in one place.',
+  },
+  {
+    icon: Activity,
+    title: 'Key Risk Indicators (KRIs)',
+    description:
+      'Monitor KRIs with thresholds so emerging risk signals at the site and study level surface early.',
+  },
+  {
+    icon: SlidersHorizontal,
+    title: 'Quality Tolerance Limits (QTLs)',
+    description:
+      'Define QTLs for critical-to-quality factors and watch for breaches that may need action.',
+  },
+  {
+    icon: AlertTriangle,
+    title: 'Risk-based monitoring & escalation',
+    description:
+      'Prioritize monitoring effort using site risk scoring and escalate issues to the right owners.',
+  },
+];
+
+const qmsFeatures: Feature[] = [
+  {
+    icon: FileText,
+    title: 'Controlled document & SOP management',
+    description:
+      'Manage SOPs and controlled documents with versioning so teams always work from the current, approved version.',
+  },
+  {
+    icon: Wrench,
+    title: 'CAPA & deviation management',
+    description:
+      'Log deviations and manage corrective and preventive actions (CAPA) through to resolution with an auditable trail.',
+  },
+  {
+    icon: FileCheck,
+    title: 'Audit & inspection readiness',
+    description:
+      'Plan audits, track findings and keep evidence organized to support inspection-ready quality operations.',
+  },
+  {
+    icon: GraduationCap,
+    title: 'Training & quality events',
+    description:
+      'Track training records and quality events so responsibilities and follow-ups stay visible across the study.',
+  },
+];
+
 export default function Ctms() {
   return (
     <>
@@ -155,6 +222,69 @@ export default function Ctms() {
           intro="Clinical trial management software should match the responsibilities of the people using it. AIClinTrack CTMS supports each of these roles."
         />
         <FeatureGrid features={audiences} />
+      </Section>
+
+      <Section className="border-t border-white/5">
+        <SectionHeading
+          eyebrow="RBQM & QMS — included in CTMS"
+          title="Risk-based quality management and QMS, built into the CTMS"
+          intro="RBQM and QMS are part of AIClinTrack CTMS — not separate tools to license and integrate. Here is what they add on top of core study, site and monitoring management."
+        />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+          <div className="glass-card rounded-2xl p-6 lg:p-8">
+            <div className="flex items-center gap-3 mb-2">
+              <div className="w-10 h-10 rounded-lg bg-logo-blue/10 flex items-center justify-center flex-shrink-0">
+                <Gauge className="w-5 h-5 text-logo-blue" aria-hidden="true" />
+              </div>
+              <h3 className="text-lg lg:text-xl font-bold text-white">
+                RBQM — Risk-Based Quality Management
+              </h3>
+            </div>
+            <p className="text-sm text-slate-text mb-4">
+              The RBQM Center adds a risk lens across the study, so monitoring effort follows the
+              risk instead of a flat, one-size-fits-all approach.
+            </p>
+            <ul className="space-y-3">
+              {rbqmFeatures.map((f) => (
+                <li key={f.title} className="flex gap-3">
+                  {f.icon ? (
+                    <f.icon className="w-5 h-5 text-logo-blue flex-shrink-0 mt-0.5" aria-hidden="true" />
+                  ) : null}
+                  <span className="text-sm text-slate-text">
+                    <span className="text-white font-medium">{f.title}.</span> {f.description}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="glass-card rounded-2xl p-6 lg:p-8">
+            <div className="flex items-center gap-3 mb-2">
+              <div className="w-10 h-10 rounded-lg bg-logo-blue/10 flex items-center justify-center flex-shrink-0">
+                <ClipboardCheck className="w-5 h-5 text-logo-blue" aria-hidden="true" />
+              </div>
+              <h3 className="text-lg lg:text-xl font-bold text-white">
+                QMS — Quality Management System
+              </h3>
+            </div>
+            <p className="text-sm text-slate-text mb-4">
+              The QMS adds structured quality workflows — controlled documents, CAPAs, deviations and
+              audit readiness — connected to the same audit-ready activity history.
+            </p>
+            <ul className="space-y-3">
+              {qmsFeatures.map((f) => (
+                <li key={f.title} className="flex gap-3">
+                  {f.icon ? (
+                    <f.icon className="w-5 h-5 text-logo-blue flex-shrink-0 mt-0.5" aria-hidden="true" />
+                  ) : null}
+                  <span className="text-sm text-slate-text">
+                    <span className="text-white font-medium">{f.title}.</span> {f.description}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </Section>
 
       <Section className="border-t border-white/5">

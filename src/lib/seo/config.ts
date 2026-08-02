@@ -61,7 +61,12 @@ export const CTMS_FAQS: FaqItem[] = [
   {
     question: 'Does the CTMS support risk-based monitoring?',
     answer:
-      'Risk-based quality management is available as an RBQM Center within the CTMS. It supports monitoring oversight and risk signals as part of the platform rather than as a separate released product.',
+      'Risk-based quality management is available as an RBQM Center within the CTMS. It supports monitoring oversight, KRIs, quality tolerance limits and risk signals as part of the platform rather than as a separate released product.',
+  },
+  {
+    question: 'Does AIClinTrack include a QMS?',
+    answer:
+      'Yes. Quality management (QMS) workflows are built into the CTMS, including controlled document and SOP management, CAPA and deviation tracking, and audit and inspection readiness — connected to the same audit-ready activity history.',
   },
   {
     question: 'How does AIClinTrack support compliance?',
@@ -114,7 +119,7 @@ export const ROUTES_SEO: RouteSeo[] = [
     path: '/ctms',
     title: 'Clinical Trial Management System (CTMS) | AIClinTrack',
     description:
-      'Manage study setup, sites, monitoring, milestones and clinical oversight with AIClinTrack’s CTMS for sponsors and CROs.',
+      'Manage study setup, sites, monitoring, milestones and clinical oversight with AIClinTrack’s CTMS for sponsors and CROs — with built-in RBQM and QMS.',
     canonicalPath: '/ctms',
     robots: 'index, follow',
     ogType: 'website',
@@ -222,6 +227,19 @@ export function organizationJsonLd(): JsonLd {
     logo: absoluteUrl(SITE.logoPath),
     description: SITE.description,
     email: SITE.contactEmail,
+    telephone: '+91-98345-39070',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Pune',
+      addressCountry: 'IN',
+    },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      email: SITE.contactEmail,
+      telephone: '+91-98345-39070',
+      areaServed: 'Worldwide',
+    },
   };
 }
 

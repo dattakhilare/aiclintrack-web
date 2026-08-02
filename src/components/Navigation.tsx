@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Menu, X } from 'lucide-react';
+import BrandMark from '@/components/BrandMark';
 
 const navLinks = [
   { label: 'CTMS', to: '/ctms' },
@@ -37,13 +38,7 @@ export default function Navigation() {
       <div className="w-full px-4 sm:px-6 lg:px-[7vw] py-3 lg:py-4 flex items-center justify-between">
         {/* Logo → home */}
         <Link to="/" className="flex items-center gap-2.5 lg:gap-3" aria-label="AIClinTrack home">
-          <img
-            src="/logo-icon-hd.png"
-            alt=""
-            className="h-8 w-8 lg:h-10 lg:w-10"
-            width={40}
-            height={40}
-          />
+          <BrandMark className="h-8 w-8 lg:h-10 lg:w-10" />
           <span className="text-lg lg:text-xl font-bold text-white tracking-tight">AIClinTrack</span>
         </Link>
 

@@ -11,7 +11,8 @@ const modules = [
   {
     icon: ClipboardList,
     title: 'CTMS',
-    description: 'Study setup, site activation, monitoring oversight and milestone tracking.',
+    description:
+      'Study setup, site activation, monitoring oversight and milestone tracking — with built-in RBQM and QMS.',
     status: 'Active platform',
     to: '/ctms',
   },

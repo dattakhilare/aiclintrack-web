@@ -2,7 +2,8 @@ import { useRef, useLayoutEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Mail } from 'lucide-react';
+import { Mail, Phone, MapPin } from 'lucide-react';
+import BrandMark from '@/components/BrandMark';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -64,19 +65,36 @@ export default function Footer() {
           {/* Brand + contact */}
           <div className="text-center md:text-left">
             <div className="flex items-center gap-2 mb-3 justify-center md:justify-start">
-              <img src="/logo-icon-hd.png" alt="" className="h-7 w-7" width={28} height={28} />
+              <BrandMark className="h-7 w-7" />
               <span className="text-lg font-bold text-white tracking-tight">AIClinTrack</span>
             </div>
             <p className="text-xs lg:text-sm text-slate-text mb-4 max-w-xs mx-auto md:mx-0">
               Clinical trial management software for sponsors and CROs.
             </p>
-            <a
-              href="mailto:info@aiclintrack.com"
-              className="inline-flex items-center gap-2 text-logo-blue hover:text-logo-light transition-colors"
-            >
-              <Mail className="w-4 h-4" aria-hidden="true" />
-              <span className="font-mono text-xs lg:text-sm">info@aiclintrack.com</span>
-            </a>
+            <ul className="space-y-2.5">
+              <li>
+                <a
+                  href="mailto:info@aiclintrack.com"
+                  className="inline-flex items-center gap-2 text-logo-blue hover:text-logo-light transition-colors"
+                >
+                  <Mail className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+                  <span className="font-mono text-xs lg:text-sm">info@aiclintrack.com</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="tel:+919834539070"
+                  className="inline-flex items-center gap-2 text-slate-text hover:text-logo-light transition-colors"
+                >
+                  <Phone className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+                  <span className="font-mono text-xs lg:text-sm">+91 98345 39070</span>
+                </a>
+              </li>
+              <li className="inline-flex items-center gap-2 text-slate-text justify-center md:justify-start">
+                <MapPin className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+                <span className="text-xs lg:text-sm">Pune, India</span>
+              </li>
+            </ul>
           </div>
 
           {/* Platform */}
